@@ -342,7 +342,7 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .hero-drop:hover { border-color: var(--accent); }
 .hero-drop h1 { font-size: 26px; }
 .hero-drop p { margin: 0; color: var(--text-muted); }
-.hero-icon { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, #e03e3e, #9f1d2d); color: #fff; }
+.hero-icon { width: 72px; height: 72px; display: block; }
 .privacy { display: inline-flex; gap: 6px; align-items: center; color: var(--success) !important; font-size: 13px; }
 .home-section h2 { font-size: 18px; margin-bottom: 14px; }
 .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
