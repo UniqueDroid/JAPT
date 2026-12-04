@@ -12,6 +12,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT/brand" "$OUT/screenshots" "$OUT/live-demo"
 
 cp website/index.html "$OUT/"
+cp docs/brand/favicon.ico "$OUT/"
 cp -r docs/brand/. "$OUT/brand/"
 cp docs/screenshot-*.png "$OUT/screenshots/"
 
