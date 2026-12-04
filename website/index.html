@@ -1,26 +1,19 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="light">
 <head>
   <meta charset="utf-8">
   <title>JAPT – Just Another PDF Tool</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <meta name="description" content="JAPT – Just Another PDF Tool. PDFs ansehen, kombinieren, organisieren, ausfüllen, unterschreiben und schwärzen – lokal im Browser, auch offline.">
   <link rel="icon" type="image/svg+xml" href="brand/japt-mark.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-  <script>
-    (function () {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      function set() { document.documentElement.dataset.theme = mq.matches ? 'dark' : 'light'; }
-      set(); mq.addEventListener && mq.addEventListener('change', set);
-    })();
-  </script>
   <link rel="stylesheet" href="brand/tokens.css">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/24px var(--font-sans); }
+    body { margin: 0; background: var(--surface); color: var(--ink); font: 400 16px/24px var(--font-sans); }
     a { color: var(--brand-strong); }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
@@ -30,9 +23,6 @@
     }
     .hdr .home { display: flex; border-radius: var(--radius-md); }
     .hdr .home img { height: 32px; display: block; }
-    .logo-dark { display: none !important; }
-    [data-theme="dark"] .logo-light { display: none !important; }
-    [data-theme="dark"] .logo-dark { display: block !important; }
     .hdr nav { display: flex; gap: var(--space-6); flex: 1; }
     .hdr nav a { position: relative; z-index: 0; font: 600 14px/20px var(--font-sans); color: var(--ink-muted); text-decoration: none; padding: var(--space-1) 0; }
     .hdr nav a:hover { color: var(--ink); }
@@ -41,8 +31,6 @@
       content: ""; position: absolute; left: -4px; right: -4px; top: 50%; bottom: 2px;
       background: var(--highlight); border-radius: var(--radius-sm); z-index: -1;
     }
-    [data-theme="dark"] .hdr nav a[aria-current="page"] { color: var(--ink); }
-    [data-theme="dark"] .hdr nav a[aria-current="page"]::before { top: auto; height: 4px; bottom: 0; }
 
     .btn {
       font: 600 14px/20px var(--font-sans); height: 36px; padding: 0 var(--space-3);
@@ -64,7 +52,7 @@
     .hero .lead { color: var(--ink-muted); font-size: 18px; line-height: 28px; margin: 0 0 var(--space-6); }
     .hero .cta { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .art { width: 100%; height: auto; display: block; }
-    .art .brand { fill: var(--brand); } .art .fold { fill: var(--brand-fold); } .art .ink { fill: var(--ink); }
+    .art .brand { fill: var(--brand); } .art .fold { fill: var(--brand-fold); } .art .ink { fill: var(--surface-sunken); }
     .art .hi { fill: var(--highlight); } .art .paper { fill: var(--ground); } .art .mark { fill: #1b1a17; } .art .tint { fill: var(--line); }
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; padding-top: var(--space-8); }
@@ -107,14 +95,13 @@
   <header class="hdr">
     <a class="home" href="./" aria-label="JAPT Startseite">
       <img class="logo-light" src="brand/japt-logo.svg" alt="JAPT">
-      <img class="logo-dark" src="brand/japt-logo-dark.svg" alt="JAPT">
     </a>
     <nav aria-label="Hauptnavigation">
       <a href="./" aria-current="page">Übersicht</a>
-      <a href="live-demo/">Live-Demo</a>
+      <a href="app/">Web-App</a>
       <a href="https://github.com/UniqueDroid/JAPT">Quellcode</a>
     </nav>
-    <a class="btn btn-primary" href="live-demo/">Live-Demo öffnen</a>
+    <a class="btn btn-primary" href="app/">Web-App starten</a>
   </header>
 
   <main class="wrap">
@@ -123,7 +110,7 @@
         <h1>Just Another <mark>PDF Tool.</mark></h1>
         <p class="lead">Ansehen, kombinieren, organisieren, ausfüllen, unterschreiben, schwärzen – alles lokal im Browser, auch offline. Keine Uploads, kein Konto, keine Telemetrie.</p>
         <div class="cta">
-          <a class="btn btn-primary btn-lg" href="live-demo/">Live-Demo testen</a>
+          <a class="btn btn-primary btn-lg" href="app/">Web-App starten</a>
           <a class="btn btn-secondary btn-lg" href="https://github.com/UniqueDroid/JAPT">Auf GitHub ansehen</a>
         </div>
       </div>
@@ -178,9 +165,9 @@
       <div class="demo">
         <div>
           <h2>Gleich ausprobieren</h2>
-          <p>Die Live-Demo ist die echte JAPT-App, direkt aus diesem Repo – komplett im Browser, ohne Upload.</p>
+          <p>JAPT läuft direkt im Browser – ohne Installation, ohne Upload. Auf Wunsch auch als installierte App, offline.</p>
         </div>
-        <a class="btn btn-primary btn-lg" href="live-demo/">Live-Demo öffnen</a>
+        <a class="btn btn-primary btn-lg" href="app/">Web-App starten</a>
       </div>
     </section>
 
