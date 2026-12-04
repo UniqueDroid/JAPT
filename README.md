@@ -28,6 +28,8 @@ all locally in your browser, also offline. No uploads, no account, no telemetry.
 | Read | Viewer | Continuous view, zoom (Ctrl+mouse wheel), rotate view, text selection, full-text search, bookmarks, attachments, document properties, links, hand tool, printing |
 | Sign | Fill & Sign | Fill in form fields directly; place, move and resize text, dates, check marks and signatures (draw, type or image); optionally flatten the form |
 | | Redact | Drag out areas or mark search terms automatically; affected pages are rebuilt as images, so the content is really removed |
+| | Protect a PDF | Encrypt with a password to open (AES-256, optionally AES-128) and restrict printing, copying, changing, commenting, form filling and page assembly with an owner password |
+| | Remove protection | Save without encryption; lifting restrictions needs the owner password |
 | Edit | Combine files | Merge several PDFs, reorder by dragging, choose pages per file |
 | | Organize pages | Grid of all pages: drag, rotate, delete, duplicate, insert blank pages or other PDFs, reverse the order |
 | | Split a PDF | Extract pages, split by ranges, every N pages or every page separately (ZIP) |
@@ -44,9 +46,14 @@ Every edit is first applied in memory only. **Ctrl+Z** undoes it, **Ctrl+S** dow
 
 The interface is available in English and German and follows the browser language (switch with the language button).
 
-### Planned (marked "Planned" in the UI)
+### Encrypted PDFs
 
-- **Protect a PDF / remove protection** – pdf-lib cannot encrypt. Protected PDFs can already be opened with their password to view, print and export as images or text; editing is refused with a clear message.
+Password-protected PDFs open after entering the password. Editing tools work on them as long as the file allows changes; the result is saved without encryption (JAPT says so), and **Protect a PDF** adds protection again. Files whose permissions forbid changes are only edited after **Remove protection** with the owner password.
+
+Restrictions (no printing, no copying, …) are an instruction to PDF programs and can be bypassed technically; only the password to open really protects the content. The tool says so too.
+
+### Planned
+
 - **Text recognition (OCR)** for scanned pages.
 
 ## Keyboard shortcuts
@@ -124,7 +131,7 @@ js/i18n.js              English and German strings
 js/util.js              DOM helpers, page ranges, ZIP, dialogs
 js/version.js           app version (set by the release workflow)
 js/tools/*.js           one module per tool, catalogue in tools/index.js
-vendor/                 pdf.js 6.5 (legacy build), pdf-lib 1.17, with licences
+vendor/                 pdf.js 6.5 (legacy build), @cantoo/pdf-lib 2.11 (pdf-lib fork with encryption), with licences
 sw.js                   service worker (generated)
 scripts/                build-sw.mjs, build-icons.mjs, check.mjs
 .github/workflows/      ci.yml, release.yml
@@ -148,7 +155,7 @@ Icons come from [Lucide](https://lucide.dev). To add one, put its name in `scrip
 
 - Files are only read with `File.arrayBuffer()` and processed in memory. Results leave the browser only as downloads.
 - The service worker caches app files only, never documents.
-- `localStorage` holds at most the theme, the language and – only if you explicitly tick the box – your own signature.
+- `localStorage` holds at most the theme, the language and – only if you explicitly tick the box – your own signature. Passwords are never stored; they stay in memory while the document is open.
 - The CSP (`connect-src 'self' blob: data:`) prevents code from sending data to other servers.
 
 ## Website
