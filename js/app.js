@@ -4,7 +4,7 @@ import { t, getLang, setLang, LANGS } from './i18n.js';
 import { PdfDocument } from './document.js';
 import { Viewer } from './viewer.js';
 import { TOOLS, toolById } from './tools/index.js';
-import { renderPageCanvas, pdfjs } from './engine.js';
+import { renderPageCanvas, pdfjs, deniedPermissions } from './engine.js';
 import { VERSION } from './version.js';
 
 const MODES = [
@@ -348,6 +348,7 @@ class App {
       [t('info.created'), date(info.CreationDate)],
       [t('info.modified'), date(info.ModDate)],
       [t('info.encrypted'), doc.encrypted ? t('yes') : t('no')],
+      ...(doc.encrypted ? [[t('info.restrictions'), deniedPermissions(doc.permissions).map((k) => t(k)).join(', ') || t('none')]] : []),
       [t('info.forms'), info.IsAcroFormPresent ? t('yes') : t('no')],
     ];
     body.append(el('dl.info-list', {}, rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])),
@@ -591,8 +592,12 @@ class App {
 
   /** Apply a tool's result: replaces the document, undo stays possible. */
   async applyResult(entry, bytes, label) {
+    const wasEncrypted = entry.doc.encrypted;
     await entry.doc.replace(bytes, label);
     toast(t('applied', { label }), 'success', 6000);
+    // pdf-lib saves decrypted: tell the user once the protection is gone
+    if (wasEncrypted && !entry.doc.encrypted && !entry.doc.unlockedOnPurpose) toast(t('protect.dropped'), 'info', 9000);
+    entry.doc.unlockedOnPurpose = false;
   }
 
   async undo() {

@@ -456,6 +456,20 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .dropzone-overlay p { margin: 0; color: var(--text); font-weight: 600; }
 .print-frame { position: fixed; width: 0; height: 0; border: 0; visibility: hidden; }
 
+/* Password fields (Protect PDF) */
+.pw-wrap { position: relative; display: flex; }
+.pw-wrap .input { padding-right: 40px; }
+.pw-toggle { position: absolute; right: 2px; top: 1px; width: 32px; height: 32px; }
+.strength { display: flex; align-items: center; gap: 10px; margin-top: -6px; }
+.strength-bar { flex: 1; height: 4px; border-radius: 2px; background: var(--bg-active); position: relative; overflow: hidden; }
+.strength-bar::after { content: ""; position: absolute; inset: 0; width: 0; background: var(--danger); transition: width .2s; }
+.strength[data-level="1"] .strength-bar::after { width: 25%; background: var(--danger); }
+.strength[data-level="2"] .strength-bar::after { width: 50%; background: #e88a1a; }
+.strength[data-level="3"] .strength-bar::after { width: 75%; background: #9bb31f; }
+.strength[data-level="4"] .strength-bar::after { width: 100%; background: var(--success); }
+.strength-label { min-width: 70px; text-align: right; color: var(--text-muted); }
+.sub-box { padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-canvas); }
+
 /* Signature dialog */
 .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--bg-active); align-self: flex-start; }
 .seg-btn { border: 0; background: none; padding: 6px 16px; border-radius: 999px; cursor: pointer; }

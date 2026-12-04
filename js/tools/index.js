@@ -13,12 +13,13 @@ import pdfToText from './pdf-to-text.js';
 import fillSign from './fill-sign.js';
 import redact from './redact.js';
 import metadata from './metadata.js';
+import protect from './protect.js';
+import unlock from './unlock.js';
 
 export const HUE = {
   red: '#E03E3E', purple: '#8E4EE6', blue: '#3A6FE8', green: '#2D9D5B', orange: '#E88A1A', teal: '#149CA8', pink: '#D63B8F',
 };
 
-const planned = (id, label, desc, icon, hue, modes, plannedText) => ({ id, label, desc, icon, hue, modes, planned: true, plannedText, kind: 'panel' });
 
 export const TOOLS = [
   { ...fillSign, hue: HUE.purple, modes: ['edit', 'sign'] },
@@ -35,8 +36,8 @@ export const TOOLS = [
   { ...pdfToImages, hue: HUE.purple, modes: ['convert'] },
   { ...pdfToText, hue: HUE.teal, modes: ['convert'] },
   { ...metadata, hue: HUE.orange, modes: ['edit'] },
-  planned('protect', 'tool.protect', 'tool.protect.desc', 'lock', HUE.blue, ['sign'], 'planned.protect'),
-  planned('unlock', 'tool.unlock', 'tool.unlock.desc', 'lock-open', HUE.teal, ['sign'], 'planned.protect'),
+  { ...protect, hue: HUE.blue, modes: ['sign', 'edit'] },
+  { ...unlock, hue: HUE.teal, modes: ['sign', 'edit'] },
 ];
 
 export const toolById = (id) => TOOLS.find((tl) => tl.id === id);

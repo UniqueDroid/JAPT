@@ -2,7 +2,7 @@
 // Affected pages are rebuilt as images – the covered content is really gone afterwards.
 import { el, icon } from '../util.js';
 import { t } from '../i18n.js';
-import { PDFLib, pdfjs, savePdfLib, renderPageCanvas, imagesToPdfPages, openWithPdfLib } from '../engine.js';
+import { PDFLib, pdfjs, savePdfLib, renderPageCanvas, imagesToPdfPages } from '../engine.js';
 import { field, textInput, selectInput, checkbox, note, primaryButton, runSafe } from './common.js';
 import { OverlayEditor } from './overlay.js';
 import { toast } from '../util.js';
@@ -94,8 +94,7 @@ export default {
       if (!editor.items.length) return;
       const byPage = new Map();
       for (const it of editor.items) (byPage.get(it.page) || byPage.set(it.page, []).get(it.page)).push(it);
-      await entry.doc.commitForms();
-      const src = await openWithPdfLib(entry.doc.bytes);
+      const src = await entry.doc.openLib();
       const out = await PDFLib.PDFDocument.create();
       // Copy metadata
       out.setTitle(src.getTitle() || '');
