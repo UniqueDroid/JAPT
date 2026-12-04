@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Baut die GitHub-Pages-Seite nach _site/:
-#   /            → website/index.html (Startseite)
-#   /brand/      → docs/brand/ (Logos, Tokens)
+# Builds the GitHub Pages site into _site/:
+#   /            → website/index.html (home page)
+#   /brand/      → docs/brand/ (logos, tokens)
 #   /screenshots → docs/screenshot-*.png
-#   /live-demo/  → die echte JAPT-App aus dem Repo-Root
-# Lokal testen:  ./website/build.sh && python3 -m http.server 8080 -d _site
+#   /live-demo/  → the real JAPT app from the repository root
+# Test locally:  ./website/build.sh && python3 -m http.server 8080 -d _site
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT="${1:-_site}"
@@ -24,4 +24,4 @@ for d in css js icons vendor; do
 done
 
 touch "$OUT/.nojekyll"
-echo "Seite gebaut in $OUT/"
+echo "Site built in $OUT/"
