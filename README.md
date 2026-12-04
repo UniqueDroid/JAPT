@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/japt-banner-dark.svg">
-  <img alt="JAPT – Just Another PDF Tool" src="docs/brand/japt-banner.svg" width="100%">
-</picture>
+<img alt="JAPT – Just Another PDF Tool" src="docs/brand/japt-banner.svg" width="100%">
 
 # JAPT – Just Another PDF Tool
 
