@@ -824,7 +824,7 @@ class App {
     modal({
       title: t('about'),
       body: el('div.stack.about', {},
-        el('div.about-head', {}, el('img', { src: 'icons/icon.svg', width: 56, height: 56, alt: '' }),
+        el('div.about-head', {}, el('img', { src: 'icons/brand/japt-mark.svg', width: 56, height: 56, alt: '' }),
           el('div', {}, el('strong', {}, 'JAPT – Just Another PDF Tool'), el('small', {}, `Version ${VERSION}`))),
         el('p', {}, t('about.text')),
         el('ul.bullets', {}, el('li', {}, t('about.p1')), el('li', {}, t('about.p2')), el('li', {}, t('about.p3'))),

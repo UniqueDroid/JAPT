@@ -12,4 +12,4 @@ All components are included unmodified in `vendor/` and served locally.
 | [pdf-lib](https://github.com/Hopding/pdf-lib) | 1.17.1 | MIT | `vendor/pdf-lib/pdf-lib.esm.min.js` | `vendor/pdf-lib/LICENSE.md` |
 | [Lucide](https://lucide.dev) icons (`lucide-static`) | 1.87.0 | ISC | embedded in `js/icons.js` | `vendor/LICENSE-lucide.txt` |
 
-The JAPT app icon (`icons/`) and the brand assets in `docs/brand/` are original work.
+The brand assets in `docs/brand/` (also copied to `icons/`) are original work.
