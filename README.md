@@ -8,6 +8,8 @@
 A no-fuss tool for PDF files. View, combine, split, organize, fill in, sign and redact –
 all locally in your browser, also offline. No uploads, no account, no telemetry.
 
+**Try it:** [japt.is-cool.dev/live-demo](https://japt.is-cool.dev/live-demo/)
+
 <p align="center"><img src="docs/screenshot-viewer.png" alt="JAPT with an open PDF: tool list on the left, page view in the middle, page thumbnails on the right" width="100%"></p>
 
 ---
@@ -149,14 +151,11 @@ Icons come from [Lucide](https://lucide.dev). To add one, put its name in `scrip
 - `localStorage` holds at most the theme, the language and – only if you explicitly tick the box – your own signature.
 - The CSP (`connect-src 'self' blob: data:`) prevents code from sending data to other servers.
 
-**Webseite:** [uniquedroid.github.io/japt](https://uniquedroid.github.io/japt/) · **Live-Demo:** [uniquedroid.github.io/japt/live-demo](https://uniquedroid.github.io/japt/live-demo/) – läuft komplett im Browser, ohne Upload.
+## Website
 
-## Webseite
+**Website:** [japt.is-cool.dev](https://japt.is-cool.dev/) · **Live demo:** [japt.is-cool.dev/live-demo](https://japt.is-cool.dev/live-demo/) – runs entirely in the browser, no uploads.
 
-Die Seite liegt in [`docs/`](docs/) und wird über GitHub Pages (Branch `main`, Ordner `/docs`) ausgeliefert:
-
-- [`docs/index.html`](docs/index.html) – Startseite
-- [`docs/live-demo/index.html`](docs/live-demo/index.html) – Live-Demo (pdf-lib, PDF.js, JSZip)
+The site is built from [`website/`](website/) by the workflow [`pages.yml`](.github/workflows/pages.yml) on every push to `main` and published with GitHub Pages (source: GitHub Actions). The live demo is the real app from the repository root, so it always shows the current `main`. See [`website/README.md`](website/README.md) for the layout and the custom domain setup.
 
 ## Design
 
