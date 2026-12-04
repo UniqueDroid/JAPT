@@ -170,7 +170,7 @@ class App {
       onclick: () => this.openDialog(),
       onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.openDialog(); } },
     },
-    el('div.hero-icon', {}, icon('file-text', 34)),
+    el('img.hero-icon', { src: 'icons/brand/japt-mark.svg', width: 72, height: 72, alt: '' }),
     el('h1', {}, t('home.title')),
     el('p', {}, t('home.drop')),
     el('button.btn.primary.lg', { type: 'button', tabindex: '-1' }, icon('folder-open', 18), t('home.choose')),
