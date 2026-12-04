@@ -149,6 +149,15 @@ Icons come from [Lucide](https://lucide.dev). To add one, put its name in `scrip
 - `localStorage` holds at most the theme, the language and – only if you explicitly tick the box – your own signature.
 - The CSP (`connect-src 'self' blob: data:`) prevents code from sending data to other servers.
 
+**Webseite:** [uniquedroid.github.io/japt](https://uniquedroid.github.io/japt/) · **Live-Demo:** [uniquedroid.github.io/japt/live-demo](https://uniquedroid.github.io/japt/live-demo/) – läuft komplett im Browser, ohne Upload.
+
+## Webseite
+
+Die Seite liegt in [`docs/`](docs/) und wird über GitHub Pages (Branch `main`, Ordner `/docs`) ausgeliefert:
+
+- [`docs/index.html`](docs/index.html) – Startseite
+- [`docs/live-demo/index.html`](docs/live-demo/index.html) – Live-Demo (pdf-lib, PDF.js, JSZip)
+
 ## Design
 
 Logo, colours, type and header are in [`docs/brand/`](docs/brand/):
