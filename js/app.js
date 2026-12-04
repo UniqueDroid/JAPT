@@ -1,12 +1,11 @@
-// JAPT – Just Another PDF Tool. Hauptmodul: Fensteraufbau, Tabs, Werkzeugleiste, Seitenleisten.
+// JAPT – Just Another PDF Tool. Main module: window layout, tabs, toolbar, side panels.
 import { el, icon, iconButton, clear, toast, modal, readFileBytes, downloadBytes, pickFiles, formatBytes, baseName, nextFrame } from './util.js';
 import { t, getLang, setLang, LANGS } from './i18n.js';
 import { PdfDocument } from './document.js';
 import { Viewer } from './viewer.js';
 import { TOOLS, toolById } from './tools/index.js';
 import { renderPageCanvas, pdfjs } from './engine.js';
-
-export const VERSION = '1.0.0';
+import { VERSION } from './version.js';
 
 const MODES = [
   { id: 'all', label: 'mode.all' },
@@ -27,7 +26,7 @@ class App {
   constructor(root) {
     this.root = root;
     this.docs = []; // [{ doc, viewer }]
-    this.active = null; // Eintrag aus docs
+    this.active = null; // entry from docs
     this.view = 'home';
     this.mode = 'all';
     this.leftOpen = innerWidth >= 860;
@@ -42,7 +41,7 @@ class App {
     this.render();
   }
 
-  /* ---------------- Aufbau ---------------- */
+  /* ---------------- Layout ---------------- */
 
   build() {
     const r = this.root;
@@ -112,7 +111,7 @@ class App {
         onclick: () => this.setMode(m.id),
       }, t(m.label)));
     }
-    // Befehlssuche
+    // Command search
     this.cmdInput = el('input.cmd-input', { type: 'search', placeholder: t('cmd.placeholder'), 'aria-label': t('cmd.placeholder'), autocomplete: 'off', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'cmd-list' });
     this.cmdList = el('ul.cmd-list', { id: 'cmd-list', role: 'listbox', hidden: true });
     const cmd = el('div.cmd', {}, icon('search', 16), this.cmdInput, el('kbd', {}, navigator.platform.includes('Mac') ? '⌘K' : 'Strg K'), this.cmdList);
@@ -158,7 +157,7 @@ class App {
     }
   }
 
-  /* ---------------- Startseite ---------------- */
+  /* ---------------- Home ---------------- */
 
   buildHome() {
     const drop = el('div.hero-drop', {
@@ -193,7 +192,7 @@ class App {
     el('span.tile-text', {}, el('strong', {}, t(tool.label)), el('small', {}, tool.planned ? t('planned') : t(tool.desc))));
   }
 
-  /* ---------------- Linke Seitenleiste ---------------- */
+  /* ---------------- Left panel ---------------- */
 
   renderLeft() {
     const l = clear(this.left);
@@ -219,7 +218,7 @@ class App {
     }
   }
 
-  /* ---------------- Rechte Seitenleiste & Leiste ---------------- */
+  /* ---------------- Right panel & rail ---------------- */
 
   renderRail() {
     const r = clear(this.rail);
@@ -350,7 +349,7 @@ class App {
       el('button.btn', { type: 'button', onclick: () => this.runTool('metadata') }, icon('file-cog', 16), t('tool.metadata')));
   }
 
-  /* ---------------- Viewer-Zubehör ---------------- */
+  /* ---------------- Viewer extras ---------------- */
 
   buildFloatbar(entry) {
     const select = iconButton('mouse-pointer-2', t('tool.select'), () => setHand(false), { className: 'active' });
@@ -364,7 +363,7 @@ class App {
       select.setAttribute('aria-pressed', String(!on));
       hand.setAttribute('aria-pressed', String(on));
     };
-    // Hand-Werkzeug: Ziehen zum Scrollen
+    // Hand tool: drag to scroll
     const root = entry.viewer.root;
     if (entry.handBound) return el('div.floatbar', { role: 'toolbar', 'aria-label': t('viewTools'), 'aria-orientation': 'vertical' }, select, hand, search);
     entry.handBound = true;
@@ -434,7 +433,7 @@ class App {
     try {
       const objs = await entry.doc.pdf.getFieldObjects();
       fields = objs ? Object.values(objs).reduce((n, arr) => n + arr.filter((f) => f.type && f.type !== 'button' || f.type === 'checkbox').length, 0) : 0;
-    } catch { /* keine Formulare */ }
+    } catch { /* no forms */ }
     if (!fields || entry.bannerClosed) return;
     const highlight = el('button.btn.sm', { type: 'button', onclick: () => {
       const on = entry.viewer.root.classList.toggle('highlight-fields');
@@ -444,14 +443,14 @@ class App {
       highlight, iconButton('x', t('close'), () => { entry.bannerClosed = true; clear(host); })));
   }
 
-  /* ---------------- Dokumente ---------------- */
+  /* ---------------- Documents ---------------- */
 
   async openDialog() {
     const files = await pickFiles({ accept: 'application/pdf,.pdf,image/*', multiple: true });
     if (files.length) await this.openFiles(files);
   }
 
-  /** Öffnet PDFs als Tabs; Bilder gehen in das Werkzeug "Bilder in PDF". */
+  /** Opens PDFs as tabs; images go to the "Images to PDF" tool. */
   async openFiles(files) {
     const pdfs = [], images = [], other = [];
     for (const f of files) {
@@ -585,7 +584,7 @@ class App {
     });
   }
 
-  /** Neues Ergebnis eines Werkzeugs übernehmen: ersetzt das Dokument, Rückgängig ist möglich. */
+  /** Apply a tool's result: replaces the document, undo stays possible. */
   async applyResult(entry, bytes, label) {
     await entry.doc.replace(bytes, label);
     toast(t('applied', { label }), 'success', 6000);
@@ -599,7 +598,7 @@ class App {
     toast(t('undone', { label }));
   }
 
-  /* ---------------- Werkzeuge ---------------- */
+  /* ---------------- Tools ---------------- */
 
   async runTool(id, opts = {}) {
     const def = toolById(id);
@@ -626,7 +625,7 @@ class App {
         body);
       this.tool = { def, panelEl, ctx };
       this.leftOpen = true;
-      if (innerWidth < 860) this.rightPanel = null; // schmale Bildschirme: nur eine Seitenleiste
+      if (innerWidth < 860) this.rightPanel = null; // narrow screens: only one side panel
       if (this.mode === 'read') this.mode = 'all';
       this.renderModebar();
       this.renderMain();
@@ -662,7 +661,7 @@ class App {
     }
   }
 
-  /** Führt eine längere Arbeit mit Fortschrittsanzeige aus. */
+  /** Runs a longer task with a progress indicator. */
   async busy(label, fn) {
     const bar = el('div.progress', {}, el('div.progress-fill'));
     const text = el('p', {}, label);
@@ -689,7 +688,7 @@ class App {
     this.renderMain();
   }
 
-  /* ---------------- Menü & Befehle ---------------- */
+  /* ---------------- Menu & commands ---------------- */
 
   commands() {
     const docOpen = !!this.active && this.view === 'doc';
@@ -791,7 +790,7 @@ class App {
     });
   }
 
-  /* ---------------- Design, Sprache, Info ---------------- */
+  /* ---------------- Theme, language, about ---------------- */
 
   isDark() {
     return this.theme === 'dark' || (this.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -807,7 +806,7 @@ class App {
     const i = LANGS.indexOf(getLang());
     setLang(LANGS[(i + 1) % LANGS.length]);
     const active = this.active, view = this.view;
-    // Oberfläche neu aufbauen; Viewer bleiben erhalten
+    // Rebuild the UI; viewers are kept
     if (this.tool) this.closeTool();
     for (const d of this.docs) { d.banner = null; }
     this.build();
@@ -837,7 +836,7 @@ class App {
     this.installPrompt = null;
   }
 
-  /* ---------------- Globale Ereignisse ---------------- */
+  /* ---------------- Global events ---------------- */
 
   bindGlobal() {
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (this.theme === 'system') { this.applyTheme(); this.renderTabbar(); } });
@@ -845,7 +844,7 @@ class App {
     window.addEventListener('beforeunload', (e) => {
       if (this.docs.some((d) => d.doc.dirty)) { e.preventDefault(); e.returnValue = ''; }
     });
-    // Ziehen & Ablegen überall
+    // Drag & drop anywhere
     let depth = 0;
     const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
     window.addEventListener('dragenter', (e) => { if (!hasFiles(e) || this.view === 'workspace') return; depth++; this.dropEl.hidden = false; });
@@ -856,7 +855,7 @@ class App {
       e.preventDefault();
       depth = 0;
       this.dropEl.hidden = true;
-      if (this.view === 'workspace') return; // Arbeitsbereiche haben eigene Ablageflächen
+      if (this.view === 'workspace') return; // workspaces have their own drop zones
       this.openFiles([...e.dataTransfer.files]);
     });
     window.addEventListener('keydown', (e) => {
@@ -881,7 +880,7 @@ class App {
       else if (e.key === 'Home' && document.activeElement === v.root) { e.preventDefault(); v.goToPage(1); }
       else if (e.key === 'End' && document.activeElement === v.root) { e.preventDefault(); v.goToPage(this.active.doc.numPages); }
     });
-    // Als installierte App: "Öffnen mit" (File Handling API)
+    // As an installed app: "Open with" (File Handling API)
     if ('launchQueue' in window) {
       window.launchQueue.setConsumer(async (params) => {
         const files = await Promise.all((params.files || []).map((h) => h.getFile()));
@@ -891,7 +890,7 @@ class App {
   }
 }
 
-/* ---------------- Start ---------------- */
+/* ---------------- Startup ---------------- */
 
 const app = new App(document.getElementById('app'));
 window.japt = app;

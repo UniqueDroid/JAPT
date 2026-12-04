@@ -1,11 +1,11 @@
-// Fortlaufende Seitenansicht mit Lazy-Rendering, Textebene (Auswahl/Suche) und Formularebene.
+// Continuous page view with lazy rendering, a text layer (selection/search) and a form layer.
 import { pdfjs } from './engine.js';
 import { el, clamp } from './util.js';
 
-const CSS_UNITS = 96 / 72; // 100 % = echte Größe am Bildschirm
+const CSS_UNITS = 96 / 72; // 100 % = real size on screen
 const ZOOM_STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
 
-/** Minimaler Link-Dienst für interne Sprünge und externe Links in der Annotationsebene. */
+/** Minimal link service for internal jumps and external links in the annotation layer. */
 class LinkService {
   constructor(viewer) { this.viewer = viewer; this.externalLinkTarget = 2; this.externalLinkRel = 'noopener noreferrer nofollow'; }
   get pagesCount() { return this.viewer.doc.numPages; }
@@ -40,7 +40,7 @@ export class Viewer {
     this.onPageChange = onPageChange;
     this.onScaleChange = onScaleChange;
     this.onPageRendered = onPageRendered;
-    this.scaleMode = 'auto'; // 'auto' | 'page-width' | 'page-fit' | Zahl
+    this.scaleMode = 'auto'; // 'auto' | 'page-width' | 'page-fit' | number
     this.scale = 1;
     this.rotation = 0;
     this.currentPage = 1;
@@ -63,13 +63,13 @@ export class Viewer {
 
   async init() {
     this.baseSizes = [];
-    // Seitengrößen vorab holen, damit die Scrollhöhe stimmt (bei großen Dateien nur die erste genau).
+    // Get page sizes up front so the scroll height is right (only the first one exactly for large files).
     const first = await this.doc.pdf.getPage(1);
     const [x0, y0, x1, y1] = first.view;
     for (let i = 0; i < this.doc.numPages; i++) this.baseSizes.push({ w: x1 - x0, h: y1 - y0, rotate: first.rotate, exact: i === 0 });
     this.#buildPages();
     this.relayout();
-    // Restliche Seitengrößen im Hintergrund nachladen.
+    // Load the remaining page sizes in the background.
     this.#loadSizes();
   }
 
@@ -131,14 +131,14 @@ export class Viewer {
     const rot = (s.rotate + this.rotation) % 180 !== 0;
     const pw = (rot ? s.h : s.w) * CSS_UNITS;
     const ph = (rot ? s.w : s.h) * CSS_UNITS;
-    const availW = Math.max(100, this.root.clientWidth - 116); // Platz für Werkzeugleiste links
+    const availW = Math.max(100, this.root.clientWidth - 116); // room for the floating toolbar on the left
     const availH = Math.max(100, this.root.clientHeight - 32);
     const widthScale = availW / pw;
     const fitScale = Math.min(widthScale, availH / ph);
     if (this.scaleMode === 'page-width') return widthScale;
     if (this.scaleMode === 'page-fit') return fitScale;
-    // auto: die häufigste Seitenbreite passt hinein, höchstens 125 % (wie gängige Viewer).
-    // Einzelne breitere Seiten (z. B. Querformat) dürfen seitlich scrollen.
+    // auto: the most common page width fits, at most 125 % (like common viewers).
+    // Single wider pages (e.g. landscape) may scroll sideways.
     const counts = new Map();
     for (const b of this.baseSizes) {
       const w = Math.round((b.rotate + this.rotation) % 180 ? b.h : b.w);
@@ -148,7 +148,7 @@ export class Viewer {
     return Math.min(1.25, availW / common);
   }
 
-  /** Neu ausrichten nach Zoom-/Größenänderung; behält die aktuelle Position bei. */
+  /** Re-layout after zoom/size changes; keeps the current position. */
   relayout() {
     if (!this.pages.length) return;
     const anchor = this.currentPage;
@@ -202,14 +202,14 @@ export class Viewer {
       const textDiv = el('div.textLayer');
       const annDiv = el('div.annotationLayer');
       p.wrap.style.setProperty('--scale-factor', viewport.scale);
-      // alte Ebenen entfernen, Overlay behalten
+      // remove old layers, keep the overlay
       for (const c of [...p.wrap.children]) if (c !== p.overlay) c.remove();
       p.wrap.prepend(canvasWrap, textDiv, annDiv);
       p.viewport = viewport;
       p.rendered = key;
       p.pending = null;
 
-      // Textebene (Markieren, Kopieren, Suchtreffer)
+      // Text layer (selection, copying, search hits)
       const textContent = await page.getTextContent({ includeMarkedContent: false });
       const textLayer = new pdfjs.TextLayer({ textContentSource: textContent, container: textDiv, viewport });
       await textLayer.render();
@@ -217,7 +217,7 @@ export class Viewer {
       p.textStrs = textLayer.textContentItemsStr;
       this.#applyHighlights(p);
 
-      // Formular- und Link-Ebene
+      // Form and link layer
       const annotations = await page.getAnnotations({ intent: 'display' });
       if (annotations.length) {
         const layer = new pdfjs.AnnotationLayer({
@@ -239,7 +239,7 @@ export class Viewer {
   }
 
   #onScroll() {
-    // Seite bestimmen, die die Mitte des sichtbaren Bereichs schneidet
+    // Find the page that crosses the middle of the visible area
     const mid = this.root.scrollTop + this.root.clientHeight * 0.35;
     let lo = 0, hi = this.pages.length - 1, found = 0;
     while (lo <= hi) {
@@ -269,7 +269,7 @@ export class Viewer {
       const ref = explicit[0];
       const idx = typeof ref === 'object' ? await this.doc.pdf.getPageIndex(ref) : ref;
       let offsetY = 0;
-      // /XYZ links oben: y-Koordinate in Ansicht umrechnen
+      // /XYZ top left: convert the y coordinate to view space
       if (explicit[1]?.name === 'XYZ' && explicit[3] != null) {
         const page = await this.doc.pdf.getPage(idx + 1);
         const vp = page.getViewport({ scale: this.#viewportScaleFor(idx), rotation: (page.rotate + this.rotation) % 360 });
@@ -277,7 +277,7 @@ export class Viewer {
         offsetY = Math.max(0, y);
       }
       this.goToPage(idx + 1, { offsetY });
-    } catch (e) { console.warn('Ziel nicht gefunden', e); }
+    } catch (e) { console.warn('Destination not found', e); }
   }
 
   setScale(mode) {
@@ -299,7 +299,7 @@ export class Viewer {
     this.relayout();
   }
 
-  /** Nach einem Werkzeug: Dokument neu aufbauen, Position möglichst halten. */
+  /** After a tool ran: rebuild the document, keep the position where possible. */
   async reload() {
     const page = this.currentPage;
     this.laidOut = false;
@@ -307,7 +307,7 @@ export class Viewer {
     this.goToPage(Math.min(page, this.doc.numPages));
   }
 
-  /* ---------- Suche ---------- */
+  /* ---------- Search ---------- */
 
   async find(query, { caseSensitive = false } = {}) {
     const token = (this.searchToken = (this.searchToken || 0) + 1);
@@ -345,7 +345,7 @@ export class Viewer {
     if (repaint && had) for (const p of this.pages) if (p.rendered) this.#applyHighlights(p);
   }
 
-  /** Springt zum nächsten/vorigen Treffer. Gibt den 1-basierten Index zurück. */
+  /** Jumps to the next/previous match. Returns the 1-based index. */
   async findStep(dir) {
     const s = this.search;
     if (!s || !s.order.length) return 0;
@@ -373,7 +373,7 @@ export class Viewer {
 
   #applyHighlights(p) {
     if (!p.textDivs) return;
-    // Ursprungstext wiederherstellen
+    // restore the original text
     p.textDivs.forEach((div, i) => {
       if (div.dataset.hl) { div.textContent = p.textStrs[i]; delete div.dataset.hl; }
     });
@@ -399,7 +399,7 @@ export class Viewer {
     }
   }
 
-  /** Bildschirmpunkt (relativ zur Seite) → PDF-Koordinaten der Seite. */
+  /** Screen point (relative to the page) → the page's PDF coordinates. */
   toPdfPoint(pageIndex, x, y) {
     const p = this.pages[pageIndex];
     return p.viewport.convertToPdfPoint(x, y);

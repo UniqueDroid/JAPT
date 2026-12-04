@@ -1,4 +1,4 @@
-// PDF teilen: einzelne Seiten, alle N Seiten, nach Bereichen oder Seiten extrahieren.
+// Split a PDF: single pages, every N pages, by ranges, or extract pages.
 import { el, downloadBytes, makeZip, downloadBlob, baseName, parseRangeGroups, parsePageRanges } from '../util.js';
 import { t } from '../i18n.js';
 import { PDFLib, savePdfLib } from '../engine.js';

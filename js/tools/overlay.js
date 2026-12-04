@@ -1,5 +1,5 @@
-// Platzierbare Objekte über den Seiten (Text, Unterschrift, Häkchen, Schwärzungsrahmen).
-// Positionen werden als Anteil der angezeigten Seite gespeichert und überstehen so jeden Zoom.
+// Placeable objects on top of pages (text, signature, check mark, redaction box).
+// Positions are stored as fractions of the displayed page, so they survive any zoom.
 import { el, iconButton, clamp } from '../util.js';
 import { t } from '../i18n.js';
 
@@ -10,8 +10,8 @@ export class OverlayEditor {
     this.entry = entry;
     this.viewer = entry.viewer;
     this.items = [];
-    this.placing = null; // { type, props } – nächster Klick platziert
-    this.drawRects = drawRects; // Schwärzen: Rechtecke aufziehen
+    this.placing = null; // { type, props } – the next click places it
+    this.drawRects = drawRects; // Redact: drag out rectangles
     this.onChange = onChange;
     this.selected = null;
     this.handlers = [];
@@ -55,7 +55,7 @@ export class OverlayEditor {
 
   #onPointerDown(e) {
     if (e.button !== 0) return;
-    if (e.target.closest('.ov-item')) return; // eigene Logik der Objekte
+    if (e.target.closest('.ov-item')) return; // objects handle their own events
     const p = this.#pageAt(e);
     if (!p) { this.select(null); return; }
     const rect = p.wrap.getBoundingClientRect();
@@ -67,7 +67,7 @@ export class OverlayEditor {
       const item = this.add({ page: p.index, type, x: fx, y: fy, ...props }, { center: true });
       if (!e.shiftKey) this.setPlacing(null);
       this.onChange?.('placed', item);
-      if (type === 'text') requestAnimationFrame(() => item.content?.focus());
+      if (type === 'text') { item.content?.focus(); requestAnimationFrame(() => item.content?.focus()); }
       return;
     }
     if (this.drawRects) {
@@ -93,7 +93,7 @@ export class OverlayEditor {
     this.select(null);
   }
 
-  /** Fügt ein Objekt hinzu. Standardgrößen in PDF-Punkten werden in Seitenanteile umgerechnet. */
+  /** Adds an object. Default sizes in PDF points are converted to page fractions. */
   add(spec, { center = false } = {}) {
     const p = this.viewer.pages[spec.page];
     const ptW = p.wrap.offsetWidth / (parseFloat(p.wrap.style.getPropertyValue('--scale-factor')) || 1);
@@ -172,7 +172,7 @@ export class OverlayEditor {
       if (e.button !== 0 || e.target.closest('.ov-del')) return;
       this.select(item);
       const isHandle = e.target.classList.contains('ov-handle');
-      if (e.target === item.content && document.activeElement === item.content) return; // Text bearbeiten
+      if (e.target === item.content && document.activeElement === item.content) return; // editing text
       e.preventDefault();
       e.stopPropagation();
       const rect = p.wrap.getBoundingClientRect();
@@ -185,7 +185,7 @@ export class OverlayEditor {
         if (isHandle) {
           let w = clamp(start.iw + dx, 0.01, 1 - item.x);
           let h = clamp(start.ih + dy, 0.005, 1 - item.y);
-          if (item.aspect) h = (w * rect.width / item.aspect) / rect.height; // Seitenverhältnis halten
+          if (item.aspect) h = (w * rect.width / item.aspect) / rect.height; // keep aspect ratio
           item.w = w; item.h = h;
         } else {
           const w = item.type === 'text' ? node.offsetWidth / rect.width : item.w;
@@ -213,7 +213,7 @@ export class OverlayEditor {
     });
   }
 
-  /** Aktuelle Textgröße messen (Anteil der Seite), vor dem Anwenden. */
+  /** Measure the current text box size (as page fraction) before applying. */
   measure() {
     for (const it of this.items) {
       if (it.type !== 'text' || !it.node) continue;

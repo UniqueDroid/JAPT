@@ -1,4 +1,4 @@
-// Brücke zu pdf.js (Anzeigen/Rendern) und pdf-lib (Bearbeiten). Alles läuft lokal im Browser.
+// Bridge to pdf.js (display/rendering) and pdf-lib (editing). Everything runs locally in the browser.
 import * as pdfjs from '../vendor/pdfjs/pdf.min.mjs';
 import * as PDFLib from '../vendor/pdf-lib/pdf-lib.esm.min.js';
 import { canvasToBytes } from './util.js';
@@ -9,8 +9,8 @@ const VENDOR = new URL('../vendor/pdfjs/', import.meta.url).href;
 pdfjs.GlobalWorkerOptions.workerSrc = VENDOR + 'pdf.worker.min.mjs';
 
 /**
- * Öffnet ein PDF mit pdf.js. Die Bytes werden kopiert, weil pdf.js den Puffer an den Worker übergibt.
- * onPassword(reason) → Promise<string|null> wird bei geschützten Dateien gefragt.
+ * Opens a PDF with pdf.js. The bytes are copied because pdf.js transfers the buffer to the worker.
+ * onPassword(reason) → Promise<string|null> is asked for protected files.
  */
 export async function openWithPdfjs(bytes, { onPassword } = {}) {
   const task = pdfjs.getDocument({
@@ -33,7 +33,7 @@ export async function openWithPdfjs(bytes, { onPassword } = {}) {
   return task.promise;
 }
 
-/** Lädt ein PDF mit pdf-lib. Verschlüsselte Dateien werden mit klarer Meldung abgelehnt. */
+/** Loads a PDF with pdf-lib. Encrypted files are rejected with a clear message. */
 export async function openWithPdfLib(bytes) {
   try {
     return await PDFLib.PDFDocument.load(bytes, { updateMetadata: false });
@@ -47,12 +47,12 @@ export async function openWithPdfLib(bytes) {
   }
 }
 
-/** Speichert ein pdf-lib-Dokument. */
+/** Saves a pdf-lib document. */
 export async function savePdfLib(doc, { objectStreams = true } = {}) {
   return doc.save({ useObjectStreams: objectStreams, addDefaultPage: false });
 }
 
-/** Rendert eine pdf.js-Seite in ein Canvas. scale = Pixel pro PDF-Punkt (×devicePixelRatio extra möglich). */
+/** Renders a pdf.js page into a canvas. scale = pixels per PDF point. */
 export async function renderPageCanvas(page, scale, { rotation = 0, background = '#ffffff', annotations = true } = {}) {
   const viewport = page.getViewport({ scale, rotation: (page.rotate + rotation) % 360 });
   const canvas = document.createElement('canvas');
@@ -72,9 +72,9 @@ export async function renderPageCanvas(page, scale, { rotation = 0, background =
 }
 
 /**
- * Erstellt aus gerenderten Seiten ein neues PDF (Rasterisierung). Wird für starke Komprimierung und
- * sicheres Schwärzen genutzt: Der Originalinhalt der Seite ist danach nicht mehr enthalten.
- * pages: Array von { canvas, widthPt, heightPt }
+ * Builds new PDF pages from rendered canvases (rasterization). Used for strong compression and
+ * safe redaction: the page's original content is no longer contained afterwards.
+ * pages: array of { canvas, widthPt, heightPt }
  */
 export async function imagesToPdfPages(target, pages, { type = 'image/jpeg', quality = 0.8 } = {}) {
   for (const p of pages) {
@@ -85,14 +85,14 @@ export async function imagesToPdfPages(target, pages, { type = 'image/jpeg', qua
   }
 }
 
-/** Lädt eine Bilddatei als Bitmap (EXIF-Ausrichtung wird vom Browser angewendet). */
+/** Loads an image file as a bitmap (the browser applies EXIF orientation). */
 export async function loadImageBitmap(file) {
   return createImageBitmap(file, { imageOrientation: 'from-image' });
 }
 
 /**
- * Bereitet ein Bild zum Einbetten vor: JPEG ohne Drehung und PNG werden direkt übernommen,
- * alles andere (WebP, GIF, BMP, gedrehte Fotos) wird über ein Canvas neu kodiert.
+ * Prepares an image for embedding: unrotated JPEG and PNG are used as is,
+ * everything else (WebP, GIF, BMP, rotated photos) is re-encoded through a canvas.
  */
 export async function imageForEmbedding(file) {
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -113,7 +113,7 @@ export async function imageForEmbedding(file) {
     : { kind: 'png', bytes: await canvasToBytes(canvas, 'image/png') };
 }
 
-/** Liest die EXIF-Ausrichtung (1–8) eines JPEG, 0 wenn keine vorhanden. */
+/** Reads the EXIF orientation (1–8) of a JPEG, 0 if there is none. */
 export function jpegOrientation(bytes) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let off = 2;
@@ -139,7 +139,7 @@ export function jpegOrientation(bytes) {
 }
 
 function isCmykJpeg(bytes) {
-  // SOF-Segment suchen und Anzahl der Komponenten prüfen (4 = CMYK, wird von pdf-lib schlecht unterstützt)
+  // Find the SOF segment and check the component count (4 = CMYK, poorly supported by pdf-lib)
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let off = 2;
   while (off + 9 < view.byteLength) {
@@ -154,7 +154,7 @@ function isCmykJpeg(bytes) {
   return false;
 }
 
-/** Standard-Seitenformate in PDF-Punkten. */
+/** Standard page sizes in PDF points. */
 export const PAGE_SIZES = {
   A4: [595.28, 841.89],
   A3: [841.89, 1190.55],
@@ -163,7 +163,7 @@ export const PAGE_SIZES = {
   Legal: [612, 1008],
 };
 
-/** Prüft, ob ein Text mit einer Standardschrift (WinAnsi) darstellbar ist. */
+/** Checks whether a text can be shown with a standard font (WinAnsi). */
 export function winAnsiSafe(font, text) {
   try { font.encodeText(text); return true; } catch { return false; }
 }

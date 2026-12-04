@@ -1,75 +1,75 @@
 # JAPT
 
-**Just Another PDF Tool.** Ein unaufgeregtes Werkzeug für PDF-Dateien – und ein Design, das genau so wirkt: warmes Papier, ein zinnoberrotes Blatt, ein gelber Textmarker. Mehr braucht es nicht.
+**Just Another PDF Tool.** A no-fuss tool for PDF files – with a design that feels exactly the same: warm paper, a vermilion sheet, a yellow highlighter. That is all it needs.
 
-> Repo: [UniqueDroid/JAPT](https://github.com/UniqueDroid/JAPT) · Lizenz GPL-2.0 · Dieses System ist der erste Entwurf; das Repo enthielt beim Anlegen noch keinen Code, daher gibt es noch keine Komponenten außer dem Header.
+> Repo: [UniqueDroid/JAPT](https://github.com/UniqueDroid/JAPT) · Licence GPL-2.0 · This system is the first draft; the repo contained no code when it was created, so there are no components yet apart from the header.
 
-## Die Idee
+## The idea
 
-Der Name nimmt sich selbst nicht zu ernst („noch ein PDF-Tool“). Das Design übersetzt das in drei Dinge, die jeder vom Schreibtisch kennt:
+The name does not take itself too seriously ("yet another PDF tool"). The design translates that into three things everyone knows from their desk:
 
-1. **Das Blatt** – ein Dokument mit Eselsohr in `brand` (Zinnober). Es ist das Logo-Zeichen und die einzige große Farbfläche.
-2. **Der Textmarker** – ein gelber Balken (`highlight`), der eine Zeile markiert und dabei über den Blattrand hinausläuft. Er ist die Signatur: Was aktiv, ausgewählt oder wichtig ist, wird *markiert*, nicht eingefärbt.
-3. **Das Papier** – `ground` ist ein warmes Off-White statt Reinweiß; im Nacht-Theme ein fast schwarzes Braun.
+1. **The sheet** – a document with a dog-ear in `brand` (vermilion). It is the logo mark and the only large area of colour.
+2. **The highlighter** – a yellow bar (`highlight`) that marks a line and runs past the edge of the sheet. It is the signature: whatever is active, selected or important gets *highlighted*, not coloured.
+3. **The paper** – `ground` is a warm off-white instead of pure white; in the Night theme an almost black brown.
 
 ## Logo
 
-| Datei | Verwendung |
+| File | Use |
 |---|---|
-| `docs/brand/japt-logo.svg` | Standard-Lockup (Zeichen + Wortmarke) auf hellem Grund |
-| `docs/brand/japt-logo-dark.svg` | Lockup auf dunklem Grund – Wortmarke in `ink` (Nacht) |
-| `docs/brand/japt-mark.svg` | Zeichen allein: Favicon, App-Icon, Avatar |
-| `docs/brand/japt-wordmark.svg` | Wortmarke allein, z. B. in sehr schmalen Leisten |
-| `docs/brand/japt-banner.svg` / `-dark.svg` | README-Header des Repos (1280 × 320) |
+| `docs/brand/japt-logo.svg` | Standard lockup (mark + wordmark) on a light background |
+| `docs/brand/japt-logo-dark.svg` | Lockup on a dark background – wordmark in `ink` (Night) |
+| `docs/brand/japt-mark.svg` | Mark only: favicon, app icon, avatar |
+| `docs/brand/japt-wordmark.svg` | Wordmark only, e.g. in very narrow bars |
+| `docs/brand/japt-banner.svg` / `-dark.svg` | README header of the repo (1280 × 320) |
 
-Regeln:
+Rules:
 
-- Die Wortmarke ist **Bricolage Grotesque ExtraBold (800), Breite 90**, in Pfade umgewandelt – nie als Live-Text nachsetzen.
-- Schutzraum rund um das Lockup: die Höhe des Eselsohrs (≈ ¼ der Zeichenhöhe).
-- Mindestgröße: Zeichen 16 px, Lockup 96 px breit.
-- Das Zeichen wird nie umgefärbt. Auf `brand`-Flächen steht nur die Wortmarke in `on-brand`, ohne Zeichen.
-- Der Textmarker-Balken im Zeichen ragt absichtlich über das Blatt hinaus – nicht „korrigieren“.
+- The wordmark is **Bricolage Grotesque ExtraBold (800), width 90**, converted to paths – never re-set it as live text.
+- Clear space around the lockup: the height of the dog-ear (≈ ¼ of the mark's height).
+- Minimum size: mark 16 px, lockup 96 px wide.
+- The mark is never recoloured. On `brand` areas only the wordmark appears, in `on-brand`, without the mark.
+- The highlighter bar in the mark deliberately extends beyond the sheet – do not "fix" it.
 
-## Farbe
+## Colour
 
-Zwei Themes: **Papier** (hell, Standard) und **Nacht** (dunkel). Jede Farbe hat einen festen Job:
+Two themes: **Paper** (light, default) and **Night** (dark). Every colour has one fixed job:
 
-- `ground` / `surface` / `surface-sunken` – die drei Ebenen: Tisch, Blatt, Ablage.
-- `ink` für Text, `ink-muted` für alles Sekundäre. Beide erreichen ≥ 6:1 in beiden Themes.
-- `brand` ist eine **Flächenfarbe** (Logo, Illustration, Cover). Als Text oder Button-Fläche immer `brand-strong` mit `on-brand` darauf.
-- `highlight` ist der Textmarker. Text darauf ist immer dunkel (`#1b1a17`), auch im Nacht-Theme – wie echter Marker.
-- `focus` ist bewusst **blau**, damit Fokus weder wie Marke noch wie Fehler aussieht.
-- `danger` ist dunkler und kühler als `brand`; Fehler stehen trotzdem nie nur über Farbe, sondern immer mit Icon oder Text.
+- `ground` / `surface` / `surface-sunken` – the three layers: desk, sheet, tray.
+- `ink` for text, `ink-muted` for everything secondary. Both reach ≥ 6:1 in both themes.
+- `brand` is a **fill colour** (logo, illustration, cover). For text or button fills always use `brand-strong` with `on-brand` on top.
+- `highlight` is the highlighter. Text on it is always dark (`#1b1a17`), also in the Night theme – like a real marker.
+- `focus` is deliberately **blue**, so focus looks neither like the brand nor like an error.
+- `danger` is darker and cooler than `brand`; errors are still never shown by colour alone, always with an icon or text.
 
-Faustregel für eine Ansicht: viel `ground`, ein `surface`-Blatt, **höchstens eine** `brand`-Fläche und **höchstens eine** Markierung in `highlight`.
+Rule of thumb for a view: lots of `ground`, one `surface` sheet, **at most one** `brand` area and **at most one** mark in `highlight`.
 
-## Schrift
+## Type
 
-| Rolle | Familie | Wofür |
+| Role | Family | Used for |
 |---|---|---|
-| `display` | Bricolage Grotesque (200–800, variabel) | Wortmarke, Titel, leere Zustände. Fett und eng (800, leicht negatives Tracking). |
-| `sans` | IBM Plex Sans (100–700, variabel) | Alles andere: Fließtext, Labels, Navigation. |
-| `mono` | IBM Plex Mono Medium | Dateinamen, Pfade, Seitenzahlen in Listen, CLI. |
+| `display` | Bricolage Grotesque (200–800, variable) | Wordmark, titles, empty states. Bold and tight (800, slightly negative tracking). |
+| `sans` | IBM Plex Sans (100–700, variable) | Everything else: body text, labels, navigation. |
+| `mono` | IBM Plex Mono Medium | File names, paths, page numbers in lists, CLI. |
 
-Alle drei stehen unter der SIL Open Font License und sind in `tokens.css` über Google Fonts eingebunden. Im Web alternativ über Google Fonts (`Bricolage Grotesque`, `IBM Plex Sans`, `IBM Plex Mono`).
+All three are licensed under the SIL Open Font License and are included in `tokens.css` via Google Fonts (`Bricolage Grotesque`, `IBM Plex Sans`, `IBM Plex Mono`).
 
-Stimme: kurz, direkt, ein Augenzwinkern erlaubt, nie albern. Buttons sind Verben („PDF öffnen“, „Zusammenführen“), Statusmeldungen sagen, was passiert ist („3 Dateien zusammengeführt“).
+Voice: short, direct, a wink is allowed, never silly. Buttons are verbs ("Open PDF", "Merge"), status messages say what happened ("3 files merged").
 
 ## Header
 
-Der App-Header  ist 64 px hoch (`space-16`), liegt auf `surface` mit einer Haarlinie in `line` darunter, links das Lockup, mittig die Navigation, rechts die Primäraktion.
-Der aktive Navigationspunkt wird **mit dem Textmarker unterstrichen** – ein `highlight`-Balken hinter der unteren Hälfte des Wortes. Das ist die eine Markierung der Ansicht.
+The app header is 64 px high (`space-16`), sits on `surface` with a hairline in `line` below it, the lockup on the left, navigation in the middle, the primary action on the right.
+The active navigation item is **underlined with the highlighter** – a `highlight` bar behind the lower half of the word. That is the one mark of the view.
 
-Für das GitHub-Repo gibt es zusätzlich das Banner `japt-banner.svg` / `japt-banner-dark.svg` als README-Kopf (per `<picture>` mit `prefers-color-scheme`).
+For the GitHub repo there is also the banner `japt-banner.svg` / `japt-banner-dark.svg` as the README header (via `<picture>` with `prefers-color-scheme`).
 
-## Form und Raum
+## Shape and space
 
-- Abstände im 4-px-Raster: `space-1` … `space-16`.
-- Ecken: `radius-md` (6 px) für alles Bedienbare – das ist auch die Ecke des Logo-Blatts. `radius-lg` für Karten und Drop-Zone, `radius-sm` für Marker und Badges.
-- Tiefe kommt aus Ebenen (`ground` → `surface`) und Haarlinien. `shadow-sheet` nur für Dinge, die wirklich wie ein Blatt über dem Tisch liegen (Seiten-Vorschau, Dialog).
+- Spacing on a 4 px grid: `space-1` … `space-16`.
+- Corners: `radius-md` (6 px) for everything interactive – that is also the corner of the logo sheet. `radius-lg` for cards and the drop zone, `radius-sm` for markers and badges.
+- Depth comes from layers (`ground` → `surface`) and hairlines. Use `shadow-sheet` only for things that really lie on the desk like a sheet (page preview, dialog).
 
-## Nicht tun
+## Don't
 
-- Kein PDF-Rot-auf-Weiß-Klischee mit Acrobat-Optik, keine Verläufe, keine Glas-Effekte.
-- `brand` nicht für Fließtext oder kleine Icons verwenden.
-- Nicht mehrere Dinge gleichzeitig markieren – dann markiert nichts mehr.
+- No PDF-red-on-white cliché with an Acrobat look, no gradients, no glass effects.
+- Don't use `brand` for body text or small icons.
+- Don't highlight several things at once – then nothing stands out any more.

@@ -1,4 +1,4 @@
-// Seitenzahlen einfügen.
+// Add page numbers.
 import { el, hexToRgb01 } from '../util.js';
 import { t } from '../i18n.js';
 import { PDFLib, savePdfLib, winAnsiSafe } from '../engine.js';

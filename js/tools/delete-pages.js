@@ -1,4 +1,4 @@
-// Seiten löschen.
+// Delete pages.
 import { el } from '../util.js';
 import { t } from '../i18n.js';
 import { savePdfLib } from '../engine.js';

@@ -1,4 +1,4 @@
-// Gemeinsame Bausteine für Werkzeug-Panels.
+// Shared building blocks for tool panels.
 import { el, icon, toast, parsePageRanges } from '../util.js';
 import { t } from '../i18n.js';
 import { openWithPdfLib } from '../engine.js';
@@ -71,29 +71,29 @@ export function note(text, kind = 'info') {
   return el(`div.note.${kind}`, {}, icon(kind === 'warn' ? 'circle-alert' : 'info', 16), el('span', {}, text));
 }
 
-/** pdf-lib-Dokument des Eintrags laden (eingetragene Formularwerte werden vorher übernommen). */
+/** Load the entry's pdf-lib document (entered form values are applied first). */
 export async function loadLib(entry) {
   await entry.doc.commitForms();
   return openWithPdfLib(entry.doc.bytes);
 }
 
-/** Einheitliche Fehlermeldung für Werkzeuge. */
+/** Consistent error reporting for tools. */
 export function reportError(e) {
   console.error(e);
   if (e?.code === 'ENCRYPTED') toast(t('err.encrypted'), 'error', 8000);
   else toast(e?.message && !/^[A-Z][a-z]+Error$/.test(e.name || '') ? e.message : t('err.generic', { msg: e?.message || e }), 'error', 7000);
 }
 
-/** Führt ein Werkzeug mit Fortschritt und Fehlerbehandlung aus. */
+/** Runs a tool with progress and error handling. */
 export async function runSafe(app, label, fn) {
   try { return await app.busy(label, fn); }
   catch (e) { reportError(e); return undefined; }
 }
 
 /**
- * Sichtbarer Rahmen einer pdf-lib-Seite (berücksichtigt /Rotate und CropBox).
- * Koordinaten "visuell": Ursprung unten links der angezeigten Seite, so wie man sie sieht.
- * at(vx, vy) → Inhaltskoordinaten; angle(θ) → Winkel im Inhalt für sichtbaren Winkel θ.
+ * Visible frame of a pdf-lib page (honours /Rotate and the CropBox).
+ * "Visual" coordinates: origin at the bottom left of the page as displayed.
+ * at(vx, vy) → content coordinates; angle(θ) → content angle for the visible angle θ.
  */
 export function pageFrame(page) {
   const box = page.getCropBox();
@@ -112,7 +112,7 @@ export function pageFrame(page) {
   return { W, H, at, angle: (deg) => deg + r, rotation: r };
 }
 
-/** Punkt (dx,dy) um Winkel (Grad, gegen den Uhrzeigersinn) drehen. */
+/** Rotate the point (dx,dy) by an angle (degrees, counter-clockwise). */
 export function rotateVec(dx, dy, deg) {
   const a = (deg * Math.PI) / 180;
   return { x: dx * Math.cos(a) - dy * Math.sin(a), y: dx * Math.sin(a) + dy * Math.cos(a) };

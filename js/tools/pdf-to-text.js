@@ -1,9 +1,9 @@
-// Text aus dem PDF als .txt exportieren (nur eingebetteter Text, keine Texterkennung).
+// Export the PDF's text as .txt (embedded text only, no OCR).
 import { el, downloadBytes, baseName } from '../util.js';
 import { t } from '../i18n.js';
 import { pagesField, primaryButton, runSafe, checkbox, note } from './common.js';
 
-/** Setzt Textstücke einer Seite zu Zeilen zusammen (anhand der y-Position). */
+/** Joins a page's text items into lines (by their y position). */
 export function pageText(textContent) {
   const lines = [];
   let line = '', lastY = null, lastEnd = null;

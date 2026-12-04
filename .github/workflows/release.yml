@@ -1,0 +1,91 @@
+name: Release
+
+# Start from the Actions tab: "Release" → "Run workflow", enter a version such as 1.1.0.
+# The workflow sets the version, rebuilds the service worker, commits that to the branch,
+# tags it as v<version>, builds japt-<version>.zip and publishes a GitHub release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version without "v", e.g. 1.1.0'
+        required: true
+        type: string
+      prerelease:
+        description: 'Mark as pre-release'
+        type: boolean
+        default: false
+      draft:
+        description: 'Create as draft (publish it yourself later)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      TAG: v${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate version
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::'$VERSION' is not a valid version (expected e.g. 1.2.3 or 1.2.3-beta.1)"
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "::error::Tag $TAG already exists"
+            exit 1
+          fi
+
+      - name: Set version and rebuild service worker
+        run: |
+          sed -i -E "s/^export const VERSION = '[^']*';/export const VERSION = '${VERSION}';/" js/version.js
+          grep -q "VERSION = '${VERSION}'" js/version.js
+          node scripts/build-sw.mjs
+          node scripts/check.mjs
+
+      - name: Commit and tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/version.js sw.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Release $TAG"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+          git tag -a "$TAG" -m "JAPT $TAG"
+          git push origin "$TAG"
+
+      - name: Build release archive
+        run: |
+          mkdir -p dist "build/japt-$VERSION"
+          cp -r index.html manifest.webmanifest sw.js css js icons vendor \
+                LICENSE README.md THIRD-PARTY-NOTICES.md "build/japt-$VERSION/"
+          (cd build && zip -qr "../dist/japt-$VERSION.zip" "japt-$VERSION")
+          (cd dist && sha256sum "japt-$VERSION.zip" > "japt-$VERSION.zip.sha256")
+          ls -l dist
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=(--title "JAPT $TAG" --generate-notes --verify-tag)
+          if [ "${{ inputs.prerelease }}" = "true" ]; then args+=(--prerelease); fi
+          if [ "${{ inputs.draft }}" = "true" ]; then args+=(--draft); fi
+          gh release create "$TAG" dist/* "${args[@]}"

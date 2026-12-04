@@ -1,4 +1,4 @@
-// Seiten organisieren: umsortieren, drehen, löschen, duplizieren, leere Seiten und andere PDFs einfügen.
+// Organize pages: reorder, rotate, delete, duplicate, insert blank pages and other PDFs.
 import { el, icon, iconButton, clear, pickFiles, readFileBytes, toast } from '../util.js';
 import { t } from '../i18n.js';
 import { PDFLib, openWithPdfjs, openWithPdfLib, savePdfLib, renderPageCanvas, PAGE_SIZES } from '../engine.js';
@@ -15,7 +15,7 @@ export default {
   keywords: 'sortieren reihenfolge anordnen einfügen insert reorder pages',
   async open({ app, entry }, body, head) {
     await entry.doc.commitForms();
-    // Quellen: 0 = aktuelles Dokument, weitere = eingefügte Dateien
+    // Sources: 0 = current document, others = inserted files
     const sources = [{ name: entry.doc.name, bytes: entry.doc.bytes, pdf: entry.doc.pdf, own: false }];
     let pages = Array.from({ length: entry.doc.numPages }, (_, i) => ({ src: 0, index: i, rot: 0, baseRot: 0, key: `0:${i}` }));
     const selected = new Set();
@@ -53,7 +53,7 @@ export default {
     body.append(toolbar, el('p.muted.ws-intro', {}, t('organize.intro')), grid);
     grid.style.setProperty('--thumb', `${thumbSize}px`);
 
-    /* ---- Vorschaubilder ---- */
+    /* ---- Thumbnails ---- */
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) loadThumb(e.target.dataset.key);
     }, { root: body.closest('.workspace-body') || null, rootMargin: '400px' });
@@ -72,7 +72,7 @@ export default {
       pending.set(key, p);
     };
 
-    /* ---- Darstellung ---- */
+    /* ---- Rendering ---- */
     const render = (focusIndex) => {
       clear(grid);
       io.disconnect();
@@ -125,7 +125,7 @@ export default {
     const keyNav = (e, i) => {
       if (e.ctrlKey || e.metaKey) {
         if (e.key.toLowerCase() === 'a') { e.preventDefault(); pages.forEach((_, k) => selected.add(k)); render(i); }
-        return; // Strg+Pfeil = verschieben (sortable.js)
+        return; // Ctrl+arrow = move (sortable.js)
       }
       const cols = Math.max(1, Math.round(grid.clientWidth / (grid.firstChild?.offsetWidth + 16 || 1)));
       const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols, Home: -Infinity, End: Infinity }[e.key];
@@ -154,7 +154,7 @@ export default {
       },
     });
 
-    /* ---- Aktionen ---- */
+    /* ---- Actions ---- */
     const sel = () => [...selected].sort((a, b) => a - b);
     function rotateSel(d) { for (const i of sel()) pages[i].rot = (pages[i].rot + d) % 360; changed = true; render(sel()[0]); }
     function deleteSel() {
@@ -177,7 +177,7 @@ export default {
     }
     const insertPos = () => (selected.size ? sel().at(-1) + 1 : pages.length);
     async function insertBlank() {
-      // Größe der Nachbarseite übernehmen, sonst A4
+      // Use the neighbouring page's size, otherwise A4
       const at = insertPos();
       let size = PAGE_SIZES.A4;
       const ref = pages[Math.max(0, at - 1)];

@@ -1,4 +1,4 @@
-// Seiten als PNG oder JPEG exportieren.
+// Export pages as PNG or JPEG.
 import { el, downloadBytes, downloadBlob, makeZip, baseName, canvasToBytes } from '../util.js';
 import { t } from '../i18n.js';
 import { renderPageCanvas } from '../engine.js';

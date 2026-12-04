@@ -1,4 +1,4 @@
-// PDF verkleinern: verlustfrei (Struktur neu schreiben) oder stark (Seiten als JPEG neu aufbauen).
+// Shrink a PDF: lossless (rewrite the structure) or strong (rebuild pages as JPEG).
 import { el, formatBytes } from '../util.js';
 import { t } from '../i18n.js';
 import { PDFLib, savePdfLib, renderPageCanvas, imagesToPdfPages } from '../engine.js';

@@ -1,7 +1,7 @@
 {
   "name": "JAPT – Just Another PDF Tool",
   "short_name": "JAPT",
-  "description": "PDF-Werkzeug im Browser – alles lokal, auch offline.",
+  "description": "PDF tool in the browser – all local, also offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

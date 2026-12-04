@@ -1,4 +1,4 @@
-// Dokumenteigenschaften (Titel, Autor, …) bearbeiten.
+// Edit document properties (title, author, …).
 import { el } from '../util.js';
 import { t } from '../i18n.js';
 import { PDFLib, savePdfLib } from '../engine.js';
@@ -38,7 +38,7 @@ export default {
       d.setProducer(v('producer') || (clearAll.input.checked ? '' : 'JAPT'));
       d.setModificationDate(new Date());
       if (clearAll.input.checked) {
-        // XMP-Metadaten entfernen, damit keine alten Angaben übrig bleiben
+        // Remove XMP metadata so no old values remain
         d.catalog.delete(PDFLib.PDFName.of('Metadata'));
       }
       await app.applyResult(entry, await savePdfLib(d), t('tool.metadata'));
