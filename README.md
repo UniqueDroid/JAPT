@@ -1,13 +1,12 @@
-<p align="center">
-  <img src="icons/icon.svg" width="96" height="96" alt="JAPT-Symbol: weißes Dokument mit J auf roter Kachel">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/japt-banner-dark.svg">
+  <img alt="JAPT – Just Another PDF Tool" src="docs/brand/japt-banner.svg" width="100%">
+</picture>
 
-<h1 align="center">JAPT – Just Another PDF Tool</h1>
+# JAPT – Just Another PDF Tool
 
-<p align="center">
-  <b>PDF-Werkzeug für den Browser.</b> Ansehen, kombinieren, teilen, organisieren, ausfüllen, unterschreiben, schwärzen –<br>
-  alles lokal im Browser, auch offline. Keine Uploads, kein Konto, keine Telemetrie.
-</p>
+Ein unaufgeregtes Werkzeug für PDF-Dateien. Ansehen, kombinieren, teilen, organisieren, ausfüllen, unterschreiben, schwärzen –
+alles lokal im Browser, auch offline. Keine Uploads, kein Konto, keine Telemetrie.
 
 <p align="center"><img src="docs/screenshot-viewer.png" alt="JAPT mit geöffnetem PDF: Werkzeugliste links, Seitenansicht in der Mitte, Seitenvorschauen rechts" width="100%"></p>
 
@@ -125,6 +124,15 @@ Icons kommen aus [Lucide](https://lucide.dev). Ein weiteres Icon: Namen in `scri
 - Der Service Worker speichert nur App-Dateien, niemals Dokumente.
 - `localStorage` enthält höchstens Design, Sprache und – nur wenn ausdrücklich angehakt – die eigene Unterschrift.
 - Die CSP (`connect-src 'self' blob: data:`) verhindert, dass Code Daten an fremde Server schickt.
+
+## Design
+
+Logo, Farben, Schriften und Header liegen unter [`docs/brand/`](docs/brand/):
+
+- [`BRAND.md`](docs/brand/BRAND.md) – Markenhandbuch (Logo-Regeln, Farben, Schrift, Header)
+- [`tokens.css`](docs/brand/tokens.css) / [`tokens.json`](docs/brand/tokens.json) – Design-Tokens (Themes `light` und `dark`)
+- [`header.html`](docs/brand/header.html) – Referenz-Header
+- `japt-logo.svg`, `japt-logo-dark.svg`, `japt-mark.svg`, `japt-wordmark.svg` – Logos
 
 ## Lizenzen
 

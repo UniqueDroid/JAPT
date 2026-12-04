@@ -1,0 +1,57 @@
+/* JAPT — generated from tokens.json */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@100..700&display=swap");
+:root, [data-theme="light"] {
+  --ground: #f6f2ea;
+  --surface: #fffdf8;
+  --surface-sunken: #ece6d9;
+  --line: #d8d0c0;
+  --line-strong: #8c8577;
+  --ink: #1b1a17;
+  --ink-muted: #5f5a50;
+  --brand: #e0452b;
+  --brand-fold: #b8321b;
+  --brand-strong: #b8321b;
+  --on-brand: #ffffff;
+  --highlight: #f5c518;
+  --highlight-soft: #fbe7a1;
+  --focus: #2457a6;
+  --success: #2f7d4f;
+  --danger: #a3191f;
+  --shadow-sheet: 0 1px 0 rgba(27,26,23,0.06), 0 6px 18px rgba(27,26,23,0.08);
+}
+[data-theme="dark"] {
+  --ground: #161512;
+  --surface: #211f1b;
+  --surface-sunken: #0f0e0c;
+  --line: #3a3630;
+  --line-strong: #7a7366;
+  --ink: #f3eee4;
+  --ink-muted: #a8a091;
+  --brand: #ef5a3c;
+  --brand-fold: #c23a20;
+  --brand-strong: #ff7a5c;
+  --on-brand: #161512;
+  --highlight: #f5c518;
+  --highlight-soft: #4a3d0e;
+  --focus: #7aa7ff;
+  --success: #5cc08a;
+  --danger: #ff8a80;
+  --shadow-sheet: 0 1px 0 rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.45);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
