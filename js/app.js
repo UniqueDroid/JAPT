@@ -98,9 +98,10 @@ class App {
     tabs.append(open);
     const offline = el('span.offline-badge', { title: t('offline.tip') }, icon('shield-check', 16), el('span', {}, t('offline.badge')));
     const themeBtn = iconButton(this.isDark() ? 'sun' : 'moon', t('theme.toggle'), () => this.toggleTheme());
+    const installBtn = this.isInstalled() ? null : iconButton('download', t('install'), () => this.install(), { className: 'install-btn' });
     const langBtn = el('button.lang-btn', { type: 'button', title: t('language'), 'aria-label': t('language'), onclick: () => this.cycleLang() }, icon('languages', 16), el('span', {}, getLang().toUpperCase()));
     const help = iconButton('info', t('about'), () => this.showAbout());
-    bar.append(brand, home, tabs, el('div.spacer'), offline, langBtn, help, themeBtn);
+    bar.append(brand, home, tabs, el('div.spacer'), offline, langBtn, help, installBtn, themeBtn);
   }
 
   renderModebar() {
@@ -712,7 +713,7 @@ class App {
       { id: 'close', label: t('closeDocShort'), icon: 'x', when: docOpen, run: () => this.closeDoc(this.active) },
       { id: 'theme', label: t('theme.toggle'), icon: this.isDark() ? 'sun' : 'moon', run: () => this.toggleTheme() },
       { id: 'lang', label: t('language'), icon: 'languages', run: () => this.cycleLang() },
-      { id: 'install', label: t('install'), icon: 'download', when: !!this.installPrompt, run: () => this.install() },
+      { id: 'install', label: t('install'), icon: 'download', when: !this.isInstalled(), run: () => this.install() },
       { id: 'about', label: t('about'), icon: 'info', run: () => this.showAbout() },
     ].filter((c) => c.when !== false);
   }
@@ -839,11 +840,34 @@ class App {
     });
   }
 
+  /** True when JAPT runs as an installed app (PWA window). */
+  isInstalled() {
+    return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches || navigator.standalone === true;
+  }
+
+  /** Install as app: the browser's own prompt where available, otherwise instructions for this browser. */
   async install() {
-    if (!this.installPrompt) return;
-    this.installPrompt.prompt();
-    await this.installPrompt.userChoice.catch(() => null);
-    this.installPrompt = null;
+    if (this.installPrompt) {
+      const prompt = this.installPrompt;
+      this.installPrompt = null;
+      prompt.prompt();
+      await prompt.userChoice.catch(() => null);
+      return;
+    }
+    const ua = navigator.userAgent;
+    const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const firefox = /Firefox\//.test(ua);
+    const safari = /Safari\//.test(ua) && !/Chrome|Chromium|Edg\//.test(ua);
+    let key = 'install.chromium';
+    if (!window.isSecureContext) key = 'install.https';
+    else if (ios) key = 'install.ios';
+    else if (safari) key = 'install.safari';
+    else if (firefox) key = 'install.firefox';
+    modal({
+      title: t('install'),
+      body: el('div.stack', {}, el('p', {}, t(key)), el('p.muted', {}, t('install.why'))),
+      actions: [{ label: t('ok'), primary: true, value: true }],
+    });
   }
 
   /* ---------------- Global events ---------------- */
@@ -851,6 +875,8 @@ class App {
   bindGlobal() {
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (this.theme === 'system') { this.applyTheme(); this.renderTabbar(); } });
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); this.installPrompt = e; });
+    window.addEventListener('appinstalled', () => { this.installPrompt = null; toast(t('install.done'), 'success'); this.renderTabbar(); });
+    matchMedia('(display-mode: standalone)').addEventListener('change', () => this.renderTabbar());
     window.addEventListener('beforeunload', (e) => {
       if (this.docs.some((d) => d.doc.dirty)) { e.preventDefault(); e.returnValue = ''; }
     });
