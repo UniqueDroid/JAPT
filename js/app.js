@@ -101,7 +101,8 @@ class App {
     const installBtn = this.isInstalled() ? null : iconButton('download', t('install'), () => this.install(), { className: 'install-btn' });
     const langBtn = el('button.lang-btn', { type: 'button', title: t('language'), 'aria-label': t('language'), onclick: () => this.cycleLang() }, icon('languages', 16), el('span', {}, getLang().toUpperCase()));
     const help = iconButton('info', t('about'), () => this.showAbout());
-    bar.append(brand, home, tabs, el('div.spacer'), offline, langBtn, help, installBtn, themeBtn);
+    // Node.append() would print "null" for a missing button, so drop empty slots first
+    bar.append(...[brand, home, tabs, el('div.spacer'), offline, langBtn, help, installBtn, themeBtn].filter(Boolean));
   }
 
   renderModebar() {
