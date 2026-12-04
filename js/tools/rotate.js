@@ -1,4 +1,4 @@
-// Seiten dauerhaft drehen (setzt /Rotate, verlustfrei).
+// Rotate pages permanently (sets /Rotate, lossless).
 import { el } from '../util.js';
 import { t } from '../i18n.js';
 import { PDFLib, savePdfLib } from '../engine.js';

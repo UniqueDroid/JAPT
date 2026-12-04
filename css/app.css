@@ -1,4 +1,4 @@
-/* JAPT – Oberfläche im Stil von PDFCraft. Alle Farben und Maße als Variablen (hell/dunkel). */
+/* JAPT – UI in the style of PDFCraft. All colours and sizes as variables (light/dark). */
 
 :root {
   --font: Inter, "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -91,7 +91,7 @@ kbd { font: 11px/1 var(--font); color: var(--text-muted); border: 1px solid var(
 
 .app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 
-/* ---------- Tableiste ---------- */
+/* ---------- Tab bar ---------- */
 .tabbar {
   height: var(--tabbar-h); flex: none; display: flex; align-items: center; gap: 4px;
   padding: 0 8px; background: var(--bg-chrome); user-select: none;
@@ -115,7 +115,7 @@ kbd { font: 11px/1 var(--font); color: var(--text-muted); border: 1px solid var(
 .lang-btn { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: none; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--text-muted); }
 .lang-btn:hover { background: var(--bg-hover); color: var(--text); }
 
-/* ---------- Schaltflächen ---------- */
+/* ---------- Buttons ---------- */
 .icon-btn {
   display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none;
   border: 0; border-radius: 8px; background: none; color: var(--text); cursor: pointer;
@@ -138,7 +138,7 @@ kbd { font: 11px/1 var(--font); color: var(--text-muted); border: 1px solid var(
 .btn.block { width: 100%; }
 .link-btn { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 8px 16px; font-weight: 500; text-align: left; }
 
-/* ---------- Modusleiste ---------- */
+/* ---------- Mode bar ---------- */
 .modebar {
   height: var(--modebar-h); flex: none; display: flex; align-items: center; gap: 8px;
   padding: 0 12px; background: var(--bg-surface); border-bottom: 1px solid var(--border);
@@ -170,7 +170,7 @@ kbd { font: 11px/1 var(--font); color: var(--text-muted); border: 1px solid var(
 .cmd-empty { padding: 10px; color: var(--text-muted); }
 .mode-actions { display: flex; gap: 2px; }
 
-/* ---------- Hauptbereich ---------- */
+/* ---------- Main area ---------- */
 .main { flex: 1; min-height: 0; display: flex; background: var(--bg-canvas); }
 .left-panel, .right-panel {
   flex: none; display: flex; flex-direction: column; min-height: 0; background: var(--bg-surface);
@@ -191,7 +191,7 @@ kbd { font: 11px/1 var(--font); color: var(--text-muted); border: 1px solid var(
 .panel-head h2 { flex: 1; font-size: 17px; display: flex; align-items: center; gap: 8px; }
 .panel-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 16px 20px; }
 
-/* Werkzeugliste */
+/* Tool list */
 .tool-list { list-style: none; margin: 0; padding: 0 8px; }
 .tool-row {
   width: 100%; display: flex; align-items: center; gap: 14px; padding: 10px 8px; border: 0; background: none;
@@ -203,7 +203,7 @@ kbd { font: 11px/1 var(--font); color: var(--text-muted); border: 1px solid var(
 .tool-icon { color: var(--hue, var(--accent)); }
 .badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--bg-active); color: var(--text-muted); font-weight: 500; }
 
-/* Werkzeug-Panel */
+/* Tool panel */
 .tool-panel { display: flex; flex-direction: column; min-height: 100%; }
 .tool-panel .panel-head { padding-left: 8px; }
 .tool-panel .panel-body { display: flex; flex-direction: column; gap: 14px; }
@@ -242,7 +242,7 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .note.info .icon { color: var(--accent); }
 .result:empty { display: none; }
 
-/* Seitenleiste rechts */
+/* Right panel */
 .thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; padding-top: 4px; }
 .thumb { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; background: none; cursor: pointer; padding: 6px; border-radius: 8px; color: var(--text-muted); font-size: 12px; }
 .thumb:hover { background: var(--bg-hover); }
@@ -261,7 +261,7 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .info-list dt { color: var(--text-muted); }
 .info-list dd { margin: 0; word-break: break-word; }
 
-/* ---------- Zentrum & Viewer ---------- */
+/* ---------- Centre & viewer ---------- */
 .center { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
 .banner-host:empty { display: none; }
 .banner { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 16px; background: var(--banner); color: var(--text); flex: none; }
@@ -296,7 +296,7 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .searchbar .input { width: 220px; height: 32px; }
 .search-count { font-size: 12px; color: var(--text-muted); min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
 
-/* Platzierbare Objekte */
+/* Placeable objects */
 .overlay-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .overlay-placing .overlay-layer, .overlay-draw .overlay-layer { pointer-events: auto; cursor: crosshair; }
 .overlay-draw .textLayer { pointer-events: none; }
@@ -327,7 +327,7 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .sig-preview img { flex: 1; min-width: 0; max-height: 60px; object-fit: contain; }
 .sig-preview .icon-btn { color: #333; }
 
-/* ---------- Startseite ---------- */
+/* ---------- Home ---------- */
 .home { flex: 1; overflow: auto; background: var(--bg-canvas); }
 .home-inner { max-width: 1120px; margin: 0 auto; padding: 36px 28px 60px; display: flex; flex-direction: column; gap: 32px; }
 .hero-drop {
@@ -354,7 +354,7 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .recent-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-surface); cursor: pointer; }
 .recent-item small { color: var(--text-muted); }
 
-/* ---------- Arbeitsbereiche ---------- */
+/* ---------- Workspaces ---------- */
 .workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg-canvas); }
 .workspace-head { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--bg-surface); border-bottom: 1px solid var(--border); flex: none; flex-wrap: wrap; }
 .workspace-head h2 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
@@ -407,7 +407,7 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .page-card .card-actions { opacity: 0; }
 .page-card:hover .card-actions, .page-card:focus-within .card-actions, .page-card.selected .card-actions { opacity: 1; }
 
-/* ---------- Dialoge, Menüs, Meldungen ---------- */
+/* ---------- Dialogs, menus, toasts ---------- */
 .modal {
   width: min(460px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border); border-radius: 16px;
   background: var(--bg-surface); color: var(--text); box-shadow: var(--shadow);
@@ -451,7 +451,7 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .dropzone-overlay p { margin: 0; color: var(--text); font-weight: 600; }
 .print-frame { position: fixed; width: 0; height: 0; border: 0; visibility: hidden; }
 
-/* Unterschrift-Dialog */
+/* Signature dialog */
 .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--bg-active); align-self: flex-start; }
 .seg-btn { border: 0; background: none; padding: 6px 16px; border-radius: 999px; cursor: pointer; }
 .seg-btn.active { background: var(--bg-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .15); font-weight: 600; }
@@ -465,7 +465,7 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--bg-surface); background: var(--c); box-shadow: 0 0 0 1px var(--border-strong); cursor: pointer; }
 .dot.active { box-shadow: 0 0 0 2px var(--accent); }
 
-/* ---------- Schmale Bildschirme ---------- */
+/* ---------- Narrow screens ---------- */
 @media (max-width: 1100px) {
   :root { --left-w: 260px; --right-w: 280px; }
   .offline-badge span:not(.icon) { display: none; }

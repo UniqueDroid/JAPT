@@ -1,4 +1,4 @@
-// Mehrere PDFs zu einem Dokument zusammenführen.
+// Merge several PDFs into one document.
 import { el, icon, iconButton, clear, pickFiles, readFileBytes, formatBytes, toast, parsePageRanges } from '../util.js';
 import { t } from '../i18n.js';
 import { PDFLib, openWithPdfjs, openWithPdfLib, savePdfLib, renderPageCanvas } from '../engine.js';
@@ -87,7 +87,7 @@ export default {
       for (const d of app.docs) await addBytes(d.doc.name, await d.doc.bytesForSave());
     };
 
-    // Ablegen von Dateien im Arbeitsbereich
+    // Dropping files in the workspace
     const onDrop = (e) => {
       if (![...(e.dataTransfer?.types || [])].includes('Files')) return;
       e.preventDefault();

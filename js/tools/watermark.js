@@ -1,4 +1,4 @@
-// Textwasserzeichen auf Seiten stempeln.
+// Stamp a text watermark onto pages.
 import { el, hexToRgb01 } from '../util.js';
 import { t } from '../i18n.js';
 import { PDFLib, savePdfLib, winAnsiSafe } from '../engine.js';
@@ -34,7 +34,7 @@ export default {
       for (const i of pages.read()) {
         const page = doc.getPage(i);
         const fr = pageFrame(page);
-        // Text bei Bedarf verkleinern, damit er auf die Seite passt
+        // Shrink the text if needed so it fits the page
         let s = fs;
         const fitW = (th) => Math.abs(Math.cos(th * Math.PI / 180)) * f.widthOfTextAtSize(txt, s) + Math.abs(Math.sin(th * Math.PI / 180)) * s;
         const limit = (Math.abs(Math.sin(theta * Math.PI / 180)) > 0.5 ? Math.hypot(fr.W, fr.H) : fr.W) * 0.9;

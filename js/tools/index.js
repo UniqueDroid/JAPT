@@ -1,4 +1,4 @@
-// Werkzeugkatalog. Farben wie bei PDFCraft je Kategorie.
+// Tool catalogue. One colour per category, as in PDFCraft.
 import combine from './combine.js';
 import organize from './organize.js';
 import split from './split.js';

@@ -5,73 +5,75 @@
 
 # JAPT – Just Another PDF Tool
 
-Ein unaufgeregtes Werkzeug für PDF-Dateien. Ansehen, kombinieren, teilen, organisieren, ausfüllen, unterschreiben, schwärzen –
-alles lokal im Browser, auch offline. Keine Uploads, kein Konto, keine Telemetrie.
+A no-fuss tool for PDF files. View, combine, split, organize, fill in, sign and redact –
+all locally in your browser, also offline. No uploads, no account, no telemetry.
 
-<p align="center"><img src="docs/screenshot-viewer.png" alt="JAPT mit geöffnetem PDF: Werkzeugliste links, Seitenansicht in der Mitte, Seitenvorschauen rechts" width="100%"></p>
+<p align="center"><img src="docs/screenshot-viewer.png" alt="JAPT with an open PDF: tool list on the left, page view in the middle, page thumbnails on the right" width="100%"></p>
 
 ---
 
-## Warum JAPT?
+## Why JAPT?
 
-- **Deine Dateien bleiben bei dir.** Es gibt keinen Server, der PDFs verarbeitet. JAPT ist eine statische Webseite: HTML, CSS und JavaScript. Die Content-Security-Policy erlaubt nur Verbindungen zur eigenen Adresse.
-- **Funktioniert offline.** Ein Service Worker speichert beim ersten Aufruf alle App-Dateien. Danach läuft JAPT auch ohne Netz und lässt sich als App installieren (PWA, inklusive „Öffnen mit …" für PDFs).
-- **Sieht aus wie PDFCraft.** Tableiste, Modusleiste (Alle Werkzeuge · Lesen · Bearbeiten · Konvertieren · Unterschreiben), Werkzeugliste links, Seitenleiste mit Vorschaubildern rechts, schmale Leiste mit Seiten- und Zoomsteuerung. Hell und dunkel.
-- **Kein Build-Schritt.** Reine ES-Module, die Bibliotheken liegen fertig in `vendor/`. Auf jeden Webserver kopieren, fertig.
+- **Your files stay with you.** No server ever processes your PDFs. JAPT is a static website: HTML, CSS and JavaScript. Its Content Security Policy only allows connections to its own origin.
+- **Works offline.** A service worker caches all app files on the first visit. After that JAPT runs without a network and can be installed as an app (PWA, including "Open with …" for PDFs).
+- **Looks like PDFCraft.** Tab bar, mode bar (All tools · Read · Edit · Convert · Sign), tool list on the left, thumbnail panel on the right, a narrow rail with page and zoom controls. Light and dark.
+- **No build step.** Plain ES modules; the libraries ship ready to use in `vendor/`. Copy the folder to any web server and you are done.
 
-## Funktionen
+## Features
 
-| Bereich | Werkzeug | Was es tut |
+| Area | Tool | What it does |
 |---|---|---|
-| Lesen | Viewer | Fortlaufende Ansicht, Zoom (Strg+Mausrad), Ansicht drehen, Textauswahl, Volltextsuche mit Trefferliste, Lesezeichen, Anhänge, Dokumenteigenschaften, Links, Hand-Werkzeug, Drucken |
-| Unterschreiben | Ausfüllen & Unterschreiben | Formularfelder direkt ausfüllen; Text, Datum, Häkchen und Unterschrift (zeichnen, tippen oder Bild) platzieren, verschieben, skalieren; Formular optional fixieren |
-| | Schwärzen | Bereiche aufziehen oder Begriffe automatisch markieren; betroffene Seiten werden als Bild neu aufgebaut, der Inhalt ist danach wirklich entfernt |
-| Bearbeiten | Dateien kombinieren | Mehrere PDFs zusammenführen, Reihenfolge per Ziehen, Seitenauswahl je Datei |
-| | Seiten organisieren | Raster mit allen Seiten: ziehen, drehen, löschen, duplizieren, leere Seiten oder andere PDFs einfügen, Reihenfolge umkehren |
-| | PDF teilen | Seiten extrahieren, nach Bereichen, alle N Seiten oder jede Seite einzeln (ZIP) |
-| | Seiten drehen / löschen | Verlustfrei über Seitenbereiche |
-| | Wasserzeichen | Text, Schrift, Farbe, Deckkraft, Winkel, Position |
-| | Seitenzahlen | Sechs Positionen, Formate wie „Seite 1 von 9" oder eigenes Muster |
-| | Eigenschaften | Titel, Autor, Betreff, Stichwörter ändern oder alles entfernen |
-| Konvertieren | PDF komprimieren | Verlustfrei (Objekt-Streams) oder stark (Seiten als JPEG); wird die Datei nicht kleiner, bleibt das Original |
-| | Bilder in PDF | JPG, PNG, WebP, GIF, BMP; Seitengröße, Ausrichtung, Rand; EXIF-Drehung wird beachtet |
-| | PDF in Bilder | PNG oder JPEG, 72–300 dpi |
-| | Text exportieren | Eingebetteter Text als `.txt` mit Vorschau |
+| Read | Viewer | Continuous view, zoom (Ctrl+mouse wheel), rotate view, text selection, full-text search, bookmarks, attachments, document properties, links, hand tool, printing |
+| Sign | Fill & Sign | Fill in form fields directly; place, move and resize text, dates, check marks and signatures (draw, type or image); optionally flatten the form |
+| | Redact | Drag out areas or mark search terms automatically; affected pages are rebuilt as images, so the content is really removed |
+| Edit | Combine files | Merge several PDFs, reorder by dragging, choose pages per file |
+| | Organize pages | Grid of all pages: drag, rotate, delete, duplicate, insert blank pages or other PDFs, reverse the order |
+| | Split a PDF | Extract pages, split by ranges, every N pages or every page separately (ZIP) |
+| | Rotate / delete pages | Lossless, by page ranges |
+| | Watermark | Text, font, colour, opacity, angle, position |
+| | Page numbers | Six positions, formats such as "Page 1 of 9" or a custom pattern |
+| | Properties | Change or remove title, author, subject and keywords |
+| Convert | Compress a PDF | Lossless (object streams) or strong (pages as JPEG); if the file does not get smaller, the original is kept |
+| | Images to PDF | JPG, PNG, WebP, GIF, BMP; page size, orientation, margin; EXIF rotation is respected |
+| | PDF to images | PNG or JPEG, 72–300 dpi |
+| | Export text | Embedded text as `.txt` with a preview |
 
-Jede Bearbeitung wird zuerst nur im Speicher angewendet. **Strg+Z** macht sie rückgängig, **Strg+S** lädt das Ergebnis herunter.
+Every edit is first applied in memory only. **Ctrl+Z** undoes it, **Ctrl+S** downloads the result.
 
-### Geplant (in der Oberfläche als „Geplant" markiert)
+The interface is available in English and German and follows the browser language (switch with the language button).
 
-- **PDF schützen / Schutz entfernen** – pdf-lib kann nicht verschlüsseln. Geschützte PDFs lassen sich bereits mit Passwort öffnen, ansehen, drucken und als Bild oder Text exportieren; Bearbeiten wird mit einer klaren Meldung abgelehnt.
-- **Texterkennung (OCR)** für gescannte Seiten.
+### Planned (marked "Planned" in the UI)
 
-## Tastenkürzel
+- **Protect a PDF / remove protection** – pdf-lib cannot encrypt. Protected PDFs can already be opened with their password to view, print and export as images or text; editing is refused with a clear message.
+- **Text recognition (OCR)** for scanned pages.
 
-| Kürzel | Aktion |
+## Keyboard shortcuts
+
+| Shortcut | Action |
 |---|---|
-| Strg+O | Datei öffnen |
-| Strg+S / Strg+⇧+S | Speichern / Speichern unter |
-| Strg+P | Drucken |
-| Strg+F | Im Dokument suchen (Enter / ⇧+Enter: nächster / vorheriger Treffer) |
-| Strg+K | Werkzeuge und Befehle finden |
-| Strg+Z | Letzte Bearbeitung rückgängig |
-| Strg + / Strg − / Strg 0 | Zoomen / automatischer Zoom |
-| Bild↑ / Bild↓, Pos1 / Ende | Seiten blättern |
-| Esc | Werkzeug schließen |
+| Ctrl+O | Open file |
+| Ctrl+S / Ctrl+⇧+S | Save / save as |
+| Ctrl+P | Print |
+| Ctrl+F | Find in document (Enter / ⇧+Enter: next / previous match) |
+| Ctrl+K | Find tools and commands |
+| Ctrl+Z | Undo the last edit |
+| Ctrl + / Ctrl − / Ctrl 0 | Zoom / automatic zoom |
+| Page Up / Page Down, Home / End | Turn pages |
+| Esc | Close the tool |
 
-Im Werkzeug „Seiten organisieren": Pfeiltasten bewegen den Fokus, Leertaste wählt aus, Entf löscht, R dreht, Strg+Pfeil verschiebt.
+In "Organize pages": arrow keys move the focus, Space selects, Delete deletes, R rotates, Ctrl+arrow moves.
 
-## Betrieb
+## Hosting
 
-JAPT braucht einen Webserver, weil Browser ES-Module und Service Worker nicht über `file://` laden. Jeder statische Server reicht:
+JAPT needs a web server because browsers do not load ES modules and service workers from `file://`. Any static server will do:
 
 ```bash
-# lokal testen
+# local test
 python3 -m http.server 8080
-# dann http://localhost:8080 öffnen
+# then open http://localhost:8080
 ```
 
-**nginx** – Verzeichnis kopieren, z. B. nach `/var/www/japt`:
+**nginx** – copy the folder (or an unpacked release archive), e.g. to `/var/www/japt`:
 
 ```nginx
 server {
@@ -86,56 +88,78 @@ server {
 }
 ```
 
-Für Service Worker und „Als App installieren" ist **HTTPS** nötig (Ausnahme: `localhost`). Wichtig sind die MIME-Typen für `.mjs` (JavaScript) und `.wasm`.
+The service worker and "Install as app" require **HTTPS** (except on `localhost`). The MIME types for `.mjs` (JavaScript) and `.wasm` matter.
 
-## Aufbau
+## Releases
+
+Releases are created with GitHub Actions:
+
+1. Open **Actions → Release → Run workflow**.
+2. Enter the version without "v", e.g. `1.1.0`. Optionally tick *pre-release* or *draft*.
+3. The workflow
+   - sets the version in `js/version.js` and rebuilds `sw.js` (so installed clients pick up the update),
+   - runs the checks,
+   - commits this as `Release v1.1.0` and tags it `v1.1.0`,
+   - builds `japt-1.1.0.zip` (only the files needed to run JAPT) plus a SHA-256 checksum,
+   - publishes a GitHub release with automatically generated notes and both files attached.
+
+To deploy, unpack the ZIP into your web server's folder.
+
+If `main` is protected against direct pushes, allow GitHub Actions to push or run the workflow on an unprotected branch.
+
+The **CI** workflow runs on every pull request and push to `main`: it checks that all JavaScript parses and that `sw.js` is up to date.
+
+## Project layout
 
 ```
-index.html              Einstieg, CSP, Manifest
-css/app.css             Oberfläche (Farben als Variablen, hell/dunkel)
-js/app.js               Fenster, Tabs, Modusleiste, Seitenleisten, Befehle, Tastatur
-js/viewer.js            Seitenansicht: Lazy-Rendering, Text- und Formularebene, Suche
-js/document.js          Geöffnetes Dokument mit Rückgängig-Verlauf
-js/engine.js            Brücke zu pdf.js (Anzeigen) und pdf-lib (Bearbeiten)
-js/i18n.js              Deutsch und Englisch
-js/util.js              DOM-Helfer, Seitenbereiche, ZIP, Dialoge
-js/tools/*.js           Ein Modul pro Werkzeug, Katalog in tools/index.js
-vendor/                 pdf.js 6.5 (legacy build), pdf-lib 1.17, mit Lizenzen
-sw.js                   Service Worker (generiert)
-scripts/                build-sw.mjs, build-icons.mjs
+index.html              entry point, CSP, manifest
+css/app.css             UI (colours as variables, light/dark)
+js/app.js               window, tabs, mode bar, side panels, commands, keyboard
+js/viewer.js            page view: lazy rendering, text and form layers, search
+js/document.js          an open document with its undo history
+js/engine.js            bridge to pdf.js (display) and pdf-lib (editing)
+js/i18n.js              English and German strings
+js/util.js              DOM helpers, page ranges, ZIP, dialogs
+js/version.js           app version (set by the release workflow)
+js/tools/*.js           one module per tool, catalogue in tools/index.js
+vendor/                 pdf.js 6.5 (legacy build), pdf-lib 1.17, with licences
+sw.js                   service worker (generated)
+scripts/                build-sw.mjs, build-icons.mjs, check.mjs
+.github/workflows/      ci.yml, release.yml
 ```
 
-Ein neues Werkzeug ist ein Modul mit `{ id, label, desc, icon, kind: 'panel' | 'workspace', needsDoc, open(ctx, body) }`, eingetragen in `js/tools/index.js`. Texte kommen in beide Kataloge in `js/i18n.js`.
+A new tool is a module with `{ id, label, desc, icon, kind: 'panel' | 'workspace', needsDoc, open(ctx, body) }`, registered in `js/tools/index.js`. Its strings go into both catalogues in `js/i18n.js`.
 
-### Nach Änderungen
+### After making changes
 
 ```bash
-node scripts/build-sw.mjs        # Offline-Dateiliste und Cache-Version neu erzeugen
+node scripts/build-sw.mjs        # regenerate the offline file list and cache version
+node scripts/check.mjs           # the same checks CI runs
 ```
 
-Ohne diesen Schritt liefert der Service Worker bei bereits installierten Clients weiter die alte Version aus.
+Without the first step, the service worker keeps serving the old version to clients that already installed JAPT.
 
-Icons kommen aus [Lucide](https://lucide.dev). Ein weiteres Icon: Namen in `scripts/icons.txt` ergänzen und
-`node scripts/build-icons.mjs <pfad-zu-lucide-static/icons> js/icons.js $(cat scripts/icons.txt)` ausführen.
+Icons come from [Lucide](https://lucide.dev). To add one, put its name in `scripts/icons.txt` and run
+`node scripts/build-icons.mjs <path-to-lucide-static/icons> js/icons.js $(cat scripts/icons.txt)`.
 
-## Datenschutz im Detail
+## Privacy in detail
 
-- Dateien werden nur mit `File.arrayBuffer()` gelesen und im Speicher verarbeitet. Ergebnisse verlassen den Browser ausschließlich als Download.
-- Der Service Worker speichert nur App-Dateien, niemals Dokumente.
-- `localStorage` enthält höchstens Design, Sprache und – nur wenn ausdrücklich angehakt – die eigene Unterschrift.
-- Die CSP (`connect-src 'self' blob: data:`) verhindert, dass Code Daten an fremde Server schickt.
+- Files are only read with `File.arrayBuffer()` and processed in memory. Results leave the browser only as downloads.
+- The service worker caches app files only, never documents.
+- `localStorage` holds at most the theme, the language and – only if you explicitly tick the box – your own signature.
+- The CSP (`connect-src 'self' blob: data:`) prevents code from sending data to other servers.
 
 ## Design
 
-Logo, Farben, Schriften und Header liegen unter [`docs/brand/`](docs/brand/):
+Logo, colours, type and header are in [`docs/brand/`](docs/brand/):
 
-- [`BRAND.md`](docs/brand/BRAND.md) – Markenhandbuch (Logo-Regeln, Farben, Schrift, Header)
-- [`tokens.css`](docs/brand/tokens.css) / [`tokens.json`](docs/brand/tokens.json) – Design-Tokens (Themes `light` und `dark`)
-- [`header.html`](docs/brand/header.html) – Referenz-Header
-- `japt-logo.svg`, `japt-logo-dark.svg`, `japt-mark.svg`, `japt-wordmark.svg` – Logos
+- [`BRAND.md`](docs/brand/BRAND.md) – brand guide (logo rules, colours, type, header)
+- [`tokens.css`](docs/brand/tokens.css) / [`tokens.json`](docs/brand/tokens.json) – design tokens (themes `light` and `dark`)
+- [`header.html`](docs/brand/header.html) – reference header
+- `japt-logo.svg`, `japt-logo-dark.svg`, `japt-mark.svg`, `japt-wordmark.svg` – logos
 
-## Lizenzen
+## Licences
 
-Der eigene Code von JAPT steht unter der Lizenz in [`LICENSE`](LICENSE). Mitgelieferte Bibliotheken behalten ihre Lizenzen, siehe [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+JAPT's own code is licensed under the terms in [`LICENSE`](LICENSE). Bundled libraries keep their licences, see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 
-JAPT ist ein eigenständiges Projekt. Das Bedienkonzept ist an [PDFCraft](https://github.com/storytold/pdfcraft) angelehnt; es wurde kein Code, kein Logo und kein Markenzeichen von dort übernommen.
+JAPT is an independent project. Its interface concept is inspired by [PDFCraft](https://github.com/storytold/pdfcraft); no code, logo or trademark was taken from it.

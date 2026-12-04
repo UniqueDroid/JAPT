@@ -1,6 +1,6 @@
-// Übersetzungen (Deutsch & Englisch). Fehlende englische Texte fallen auf Deutsch zurück.
+// Translations (German & English). Missing English strings fall back to German.
 const de = {
-  // Allgemein
+  // General
   home: 'Startseite', open: 'Öffnen', close: 'Schließen', cancel: 'Abbrechen', ok: 'OK', back: 'Zurück', save: 'Speichern',
   saveAs: 'Speichern unter …', print: 'Drucken', menu: 'Menü', search: 'Suchen', yes: 'Ja', no: 'Nein', remove: 'Entfernen',
   page: 'Seite', pages: 'Seiten', 'page.short': 'S', preview: 'Vorschau', font: 'Schrift', size: 'Größe', color: 'Farbe',
@@ -21,17 +21,17 @@ const de = {
   'about.shortcuts': 'Tastenkürzel: Strg+O öffnen · Strg+S speichern · Strg+F suchen · Strg+K Befehle · Strg+Z rückgängig · Strg +/− zoomen',
   'update.ready': 'Eine neue Version ist bereit – zum Aktualisieren die Seite neu laden.',
 
-  // Modusleiste
+  // Mode bar
   'mode.all': 'Alle Werkzeuge', 'mode.read': 'Lesen', 'mode.edit': 'Bearbeiten', 'mode.convert': 'Konvertieren', 'mode.sign': 'Unterschreiben',
   'cmd.placeholder': 'Werkzeuge und Befehle finden', 'cmd.none': 'Nichts gefunden', 'cmd.open': 'Datei öffnen …',
   'tools.all': 'Alle Werkzeuge', 'tools.more': 'Mehr anzeigen',
 
-  // Startseite
+  // Home
   'home.title': 'PDF öffnen', 'home.drop': 'PDF oder Bilder hierher ziehen oder klicken, um Dateien auszuwählen',
   'home.choose': 'Datei auswählen', 'home.privacy': 'Deine Dateien verlassen nie dein Gerät – alles passiert lokal im Browser.',
   'home.open': 'Geöffnet',
 
-  // Seitenleisten
+  // Side panels
   'panel.pages': 'Seiten', 'panel.outline': 'Lesezeichen', 'panel.attachments': 'Anhänge', 'panel.info': 'Dokumenteigenschaften',
   'outline.none': 'Dieses Dokument hat keine Lesezeichen.', 'attachments.none': 'Dieses Dokument hat keine Anhänge.',
   'info.file': 'Datei', 'info.size': 'Dateigröße', 'info.pages': 'Seiten', 'info.pageSize': 'Seitengröße', 'info.version': 'Version',
@@ -42,19 +42,19 @@ const de = {
   'search.placeholder': 'Im Dokument suchen', 'search.none': 'Keine Treffer', 'search.prev': 'Vorheriger Treffer', 'search.next': 'Nächster Treffer',
   'forms.banner': 'Dieses Dokument enthält {n} interaktive Formularfelder.', 'forms.highlight': 'Felder hervorheben', 'forms.unhighlight': 'Hervorhebung aus',
 
-  // Dokumente
+  // Documents
   saved: '„{name}" gespeichert.', applied: '{label}: übernommen. Mit Strg+Z rückgängig machen.', undone: 'Rückgängig: {label}',
   'undo.nothing': 'Nichts zum Rückgängigmachen.',
   'close.unsavedTitle': 'Änderungen speichern?', 'close.unsavedText': '„{name}" hat ungespeicherte Änderungen.', 'close.discard': 'Verwerfen',
   'pw.title': 'Passwortgeschütztes PDF', 'pw.text': '„{name}" ist geschützt. Bitte gib das Passwort ein.', 'pw.wrong': 'Das Passwort ist falsch.',
 
-  // Fortschritt
+  // Progress
   'busy.opening': '„{name}" wird geöffnet …', 'busy.working': 'Wird bearbeitet …', 'busy.combining': 'Dateien werden kombiniert …',
   'busy.compressing': 'Wird komprimiert …', 'busy.creating': 'PDF wird erstellt …', 'busy.rendering': 'Seiten werden gerendert …',
   'busy.redacting': 'Wird geschwärzt …', 'busy.searching': 'Wird durchsucht …',
   'busy.fileOf': 'Datei {i} von {n}', 'busy.pageOf': 'Seite {i} von {n}', 'busy.imageOf': 'Bild {i} von {n}',
 
-  // Fehler
+  // Errors
   'err.open': '„{name}" konnte nicht geöffnet werden. Ist es ein gültiges PDF?', 'err.openShort': 'Kann nicht geöffnet werden',
   'err.password': 'Ohne Passwort kann das Dokument nicht geöffnet werden.',
   'err.encrypted': 'Dieses PDF ist verschlüsselt. Bearbeiten ist für verschlüsselte Dateien noch nicht möglich – Anzeigen, Drucken, „Als Bilder exportieren" und „Text exportieren" funktionieren.',
@@ -65,10 +65,10 @@ const de = {
   'err.range': '„{part}" ist keine gültige Seitenangabe.', 'err.rangeBounds': '„{part}" liegt außerhalb von 1–{n}.', 'err.rangeEmpty': 'Bitte Seiten angeben.',
   'err.charset': 'Der Text enthält Zeichen, die die Standardschriften nicht darstellen können (z. B. Emoji oder nicht-lateinische Schrift).',
 
-  // Seitenauswahl
+  // Page selection
   'pages.which': 'Seiten', 'pages.placeholder': 'Alle Seiten (1–{n})', 'pages.hint': 'z. B. 1-3, 5, 8- · leer = alle Seiten',
 
-  // Werkzeuge
+  // Tools
   'tool.fillSign': 'Ausfüllen & Unterschreiben', 'tool.fillSign.desc': 'Formulare ausfüllen, Text, Datum, Häkchen und Unterschriften auf Seiten setzen.',
   'tool.combine': 'Dateien kombinieren', 'tool.combine.desc': 'Mehrere PDFs in der gewünschten Reihenfolge zu einem Dokument zusammenführen.',
   'tool.organize': 'Seiten organisieren', 'tool.organize.desc': 'Seiten umsortieren, drehen, löschen, duplizieren und einfügen.',
@@ -88,7 +88,7 @@ const de = {
   'planned.text': 'Dieses Werkzeug ist geplant und noch nicht verfügbar.',
   'planned.protect': 'Verschlüsseln und Entschlüsseln ist geplant. Die verwendete PDF-Bibliothek unterstützt das noch nicht, und JAPT soll nichts als „geschützt" ausgeben, was es nicht ist. Geschützte PDFs kannst du bereits mit Passwort öffnen, ansehen, drucken und als Bilder oder Text exportieren.',
 
-  // Teilen
+  // Split
   'split.extract': 'Seiten extrahieren', 'split.extract.hint': 'Gewählte Seiten als ein neues PDF.',
   'split.ranges': 'Nach Bereichen teilen', 'split.ranges.hint': 'Jeder Bereich wird eine eigene Datei, z. B. 1-3, 4-6.',
   'split.every': 'Alle N Seiten teilen', 'split.every.hint': 'Gleich große Teile.',
@@ -96,11 +96,11 @@ const de = {
   'split.everyN': 'Seiten pro Datei', 'split.openTab': 'Ergebnis in neuem Tab öffnen',
   'split.note': 'Mehrere Dateien werden als ZIP heruntergeladen.', 'split.run': 'Teilen', 'split.zipName': 'geteilt',
 
-  // Drehen / Löschen
+  // Rotate / delete
   'rotate.right': 'Im Uhrzeigersinn drehen', 'rotate.left': 'Gegen den Uhrzeigersinn drehen', 'rotate.180': 'Um 180° drehen', 'rotate.run': 'Drehen',
   'delete.which': 'Zu löschende Seiten', 'delete.run': 'Seiten löschen', 'delete.all': 'Es kann nicht jede Seite gelöscht werden.',
 
-  // Komprimieren
+  // Compress
   'compress.current': 'Aktuelle Größe: {size}',
   'compress.lossless': 'Verlustfrei', 'compress.lossless.hint': 'Struktur neu schreiben (Objekt-Streams). Inhalt bleibt unverändert, Ersparnis meist gering.',
   'compress.raster': 'Stark', 'compress.raster.hint': 'Seiten als JPEG neu aufbauen. Ideal für Scans und bildlastige PDFs.',
@@ -109,7 +109,7 @@ const de = {
   'compress.result': 'Von {before} auf {after} verkleinert ({pct} % kleiner).',
   'compress.noGain': 'Keine Verkleinerung möglich ({before} → {after}). Das Original bleibt unverändert.', 'compress.kept': 'Original beibehalten.',
 
-  // Wasserzeichen
+  // Watermark
   'watermark.text': 'Text', 'watermark.default': 'VERTRAULICH', 'watermark.angle': 'Ausrichtung', 'watermark.diagonal': 'Diagonal ↗',
   'watermark.diagonalDown': 'Diagonal ↘', 'watermark.horizontal': 'Waagerecht', 'watermark.vertical': 'Senkrecht',
   'watermark.empty': 'Bitte einen Text eingeben.', 'watermark.run': 'Wasserzeichen einfügen',
@@ -117,12 +117,12 @@ const de = {
   'pos.bottomCenter': 'Unten mittig', 'pos.bottomRight': 'Unten rechts', 'pos.bottomLeft': 'Unten links',
   'pos.topCenter': 'Oben mittig', 'pos.topRight': 'Oben rechts', 'pos.topLeft': 'Oben links',
 
-  // Seitenzahlen
+  // Page numbers
   'pn.format': 'Format', 'pn.fmtPage': 'Seite {n}', 'pn.fmtPageOf': 'Seite {n} von {total}', 'pn.custom': 'Eigenes Muster …',
   'pn.pattern': 'Muster', 'pn.patternHint': '{n} = Seitenzahl, {total} = Gesamtzahl', 'pn.margin': 'Rand (mm)', 'pn.start': 'Beginnen mit',
   'pn.run': 'Seitenzahlen einfügen',
 
-  // Bilder
+  // Images
   'images.drop': 'Bilder hierher ziehen oder klicken', 'images.dropHint': 'JPG, PNG, WebP, GIF, BMP – Reihenfolge per Ziehen ändern',
   'images.list': 'Bilder', 'images.pageSize': 'Seitengröße', 'images.sizeFit': 'Wie Bild', 'images.orientation': 'Ausrichtung',
   'images.orientAuto': 'Automatisch', 'images.portrait': 'Hochformat', 'images.landscape': 'Querformat', 'images.margin': 'Rand',
@@ -135,20 +135,20 @@ const de = {
   'toText.empty': '(Kein Text gefunden – das PDF enthält vermutlich nur Bilder.)',
   'toText.ocr': 'Nur eingebetteter Text wird exportiert. Gescannte Seiten benötigen Texterkennung (OCR), die noch nicht enthalten ist.',
 
-  // Kombinieren
+  // Combine
   'combine.files': 'Dateien', 'combine.drop': 'PDFs hierher ziehen oder klicken', 'combine.dropHint': 'Reihenfolge per Ziehen oder mit den Pfeilen ändern',
   'combine.intro': 'Pro Datei kannst du optional Seiten angeben (z. B. 1-3, 7). Leer bedeutet alle Seiten.',
   'combine.addOpen': 'Geöffnete hinzufügen', 'combine.allPages': 'Alle Seiten', 'combine.rangeFor': 'Seiten aus {name}',
   'combine.run': 'Kombinieren', 'combine.summary': '{files} Dateien · {pages} Seiten', 'combine.resultName': 'Kombiniert.pdf',
 
-  // Organisieren
+  // Organize
   'organize.pages': 'Seiten', 'organize.toolbar': 'Seitenaktionen', 'organize.duplicate': 'Duplizieren', 'organize.delete': 'Löschen',
   'organize.blank': 'Leere Seite einfügen', 'organize.insertFile': 'PDF einfügen', 'organize.selectAll': 'Alle auswählen',
   'organize.reverse': 'Reihenfolge umkehren', 'organize.thumbSize': 'Vorschaugröße', 'organize.apply': 'Übernehmen',
   'organize.intro': 'Klicken zum Auswählen (Strg/⇧ für mehrere), ziehen zum Verschieben. Tastatur: Pfeile, Leertaste, Entf, R drehen, Strg+Pfeil verschieben.',
   'organize.count': '{n} Seiten', 'organize.selected': '{n} von {total} ausgewählt',
 
-  // Ausfüllen & Unterschreiben
+  // Fill & Sign
   'fs.formsHint': 'Formularfelder kannst du direkt im Dokument ausfüllen. Für alles andere: Element wählen und auf die Seite klicken.',
   'fs.add': 'Hinzufügen', 'fs.text': 'Text', 'fs.date': 'Datum', 'fs.check': 'Häkchen',
   'fs.placeHint': 'Auf die Seite klicken, um das Element zu platzieren (⇧ gedrückt halten für mehrere).',
@@ -164,7 +164,7 @@ const de = {
   'fs.rememberFailed': 'Unterschrift konnte nicht gespeichert werden.', 'fs.useSig': 'Verwenden', 'fs.emptySig': 'Bitte zuerst eine Unterschrift erstellen.',
   'ov.text': 'Textfeld', 'ov.image': 'Unterschrift', 'ov.check': 'Häkchen', 'ov.rect': 'Schwärzungsbereich',
 
-  // Schwärzen
+  // Redact
   'redact.howto': 'Rechtecke direkt auf der Seite aufziehen oder Begriffe suchen lassen. Bereiche lassen sich verschieben und löschen.',
   'redact.byText': 'Text suchen und markieren', 'redact.term': 'Suchbegriff', 'redact.searchPh': 'z. B. Name, IBAN, E-Mail',
   'redact.case': 'Groß-/Kleinschreibung beachten', 'redact.find': 'Alle Treffer markieren', 'redact.found': '{n} Bereiche markiert.',
@@ -173,7 +173,7 @@ const de = {
   'redact.clear': 'Alle Markierungen entfernen', 'redact.apply': 'Schwärzung anwenden',
   'redact.count': '{n} Bereiche auf {pages} Seiten', 'redact.none': 'Noch keine Bereiche markiert.',
 
-  // Eigenschaften
+  // Properties
   'meta.title': 'Titel', 'meta.author': 'Autor', 'meta.subject': 'Betreff', 'meta.keywords': 'Stichwörter', 'meta.keywordsHint': 'Durch Komma getrennt',
   'meta.creator': 'Erstellt mit', 'meta.producer': 'PDF-Erzeuger', 'meta.clear': 'Alle Angaben entfernen', 'meta.run': 'Speichern',
 };
@@ -323,7 +323,7 @@ let lang = (() => {
   try {
     const saved = localStorage.getItem('japt.lang');
     if (saved && CATALOGS[saved]) return saved;
-  } catch { /* privater Modus */ }
+  } catch { /* private mode */ }
   return (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
 })();
 document.documentElement.lang = lang;
@@ -333,10 +333,10 @@ export function setLang(l) {
   if (!CATALOGS[l]) return;
   lang = l;
   document.documentElement.lang = l;
-  try { localStorage.setItem('japt.lang', l); } catch { /* egal */ }
+  try { localStorage.setItem('japt.lang', l); } catch { /* not critical */ }
 }
 
-/** Text für Schlüssel holen, {platzhalter} ersetzen. */
+/** Look up the text for a key and replace {placeholders}. */
 export function t(key, vars) {
   let s = CATALOGS[lang][key] ?? de[key] ?? key;
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));

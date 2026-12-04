@@ -1,4 +1,4 @@
-// Ausfüllen & Unterschreiben: Formularfelder ausfüllen, Text, Datum, Häkchen und Unterschriften platzieren.
+// Fill & Sign: fill form fields; place text, dates, check marks and signatures.
 import { el, icon, iconButton, clear, modal, pickFiles, hexToRgb01, canvasToBytes, toast } from '../util.js';
 import { t, getLang } from '../i18n.js';
 import { PDFLib, savePdfLib, winAnsiSafe } from '../engine.js';
@@ -88,7 +88,7 @@ export default {
           const s = it.size || 12;
           const lineH = s * 1.2;
           txt.split('\n').forEach((line, k) => {
-            // Grundlinie wie im Browser (Zeilenhöhe 1.2, Metriken der Ersatzschriften Arial/Times/Courier New)
+            // Baseline as in the browser (line height 1.2, metrics of the fallback fonts Arial/Times/Courier New)
             const baseline = Ytop - (k * lineH) - s * (BASELINE[it.font] || 0.947);
             const at = fr.at(X, baseline);
             page.drawText(line, { x: at.x, y: at.y, size: s, font: f, color: PDFLib.rgb(rgb.r, rgb.g, rgb.b), rotate: rot });
@@ -138,7 +138,7 @@ export default {
   },
 };
 
-/* ---------- Unterschrift erstellen ---------- */
+/* ---------- Create a signature ---------- */
 
 function loadSignature() {
   if (window.__japtSig) return window.__japtSig;
@@ -158,7 +158,7 @@ function forgetSignature() {
   window.__japtSig = null;
 }
 
-/** Schneidet transparente Ränder ab und liefert PNG-Bytes. */
+/** Trims transparent borders and returns PNG bytes. */
 async function trimCanvas(canvas) {
   const ctx = canvas.getContext('2d');
   const { width, height } = canvas;
@@ -277,7 +277,7 @@ async function createSignature() {
           src.width = uploaded.width; src.height = uploaded.height;
           const c = src.getContext('2d');
           c.drawImage(uploaded, 0, 0);
-          // weißen Hintergrund transparent machen
+          // make a white background transparent
           const img = c.getImageData(0, 0, src.width, src.height);
           for (let i = 0; i < img.data.length; i += 4) {
             const v = Math.min(img.data[i], img.data[i + 1], img.data[i + 2]);

@@ -1,4 +1,4 @@
-// Bilder (JPG, PNG, WebP, GIF, BMP …) zu einem PDF zusammenfügen.
+// Combine images (JPG, PNG, WebP, GIF, BMP …) into a PDF.
 import { el, icon, iconButton, clear, pickFiles, formatBytes, toast } from '../util.js';
 import { t } from '../i18n.js';
 import { PDFLib, savePdfLib, imageForEmbedding, PAGE_SIZES } from '../engine.js';
@@ -79,7 +79,7 @@ export default {
         }
         let pw, ph;
         if (size.value === 'fit') {
-          // Bildgröße bei 96 dpi als Seitengröße (plus Rand)
+          // Image size at 96 dpi as page size (plus margin)
           pw = img.width * 0.75 + 2 * m;
           ph = img.height * 0.75 + 2 * m;
         } else {

@@ -1,4 +1,4 @@
-// Ein geöffnetes Dokument: Bytes, Verlauf zum Rückgängigmachen und das pdf.js-Objekt zum Anzeigen.
+// An open document: its bytes, the undo history and the pdf.js object used for display.
 import { openWithPdfjs } from './engine.js';
 import { modal, el } from './util.js';
 import { t } from './i18n.js';
@@ -9,7 +9,7 @@ const MAX_HISTORY = 20;
 export class PdfDocument {
   constructor(name, bytes) {
     this.id = nextId++;
-    this.name = name || 'dokument.pdf';
+    this.name = name || 'document.pdf';
     this.bytes = bytes;
     this.history = [];
     this.dirty = false;
@@ -18,7 +18,7 @@ export class PdfDocument {
     this.listeners = new Set();
   }
 
-  /** Öffnet die aktuellen Bytes mit pdf.js (fragt bei Bedarf nach einem Passwort). */
+  /** Opens the current bytes with pdf.js (asks for a password if needed). */
   async load() {
     const old = this.pdf;
     this.pdf = await openWithPdfjs(this.bytes, {
@@ -30,7 +30,7 @@ export class PdfDocument {
     return this;
   }
 
-  /** Ersetzt den Inhalt durch neue Bytes (z. B. nach einem Werkzeug) und merkt sich den alten Stand. */
+  /** Replaces the content with new bytes (e.g. after a tool ran) and keeps the previous state. */
   async replace(bytes, label) {
     await this.commitForms();
     this.history.push({ bytes: this.bytes, label });
@@ -53,10 +53,10 @@ export class PdfDocument {
     return prev.label;
   }
 
-  /** Anzahl der Formularwerte, die der Nutzer im Viewer eingetragen hat. */
+  /** Number of form values the user has entered in the viewer. */
   get pendingFormValues() { return this.pdf?.annotationStorage?.size || 0; }
 
-  /** Übernimmt eingetragene Formularwerte in die Bytes, damit Werkzeuge mit ihnen weiterarbeiten. */
+  /** Writes entered form values into the bytes so tools work with them. */
   async commitForms() {
     if (!this.pdf || !this.pendingFormValues) return;
     const data = await this.pdf.saveDocument();
@@ -64,7 +64,7 @@ export class PdfDocument {
     this.dirty = true;
   }
 
-  /** Bytes zum Speichern – inklusive ausgefüllter Formularfelder. */
+  /** Bytes to save – including filled-in form fields. */
   async bytesForSave() {
     if (this.pdf && this.pendingFormValues) return new Uint8Array(await this.pdf.saveDocument());
     return this.bytes;

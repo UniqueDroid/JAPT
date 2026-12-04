@@ -1,9 +1,9 @@
-// Umsortieren per Ziehen & Ablegen und per Tastatur (Strg+Pfeiltasten) für Karten-Raster.
+// Reordering by drag & drop and keyboard (Ctrl+arrow keys) for card grids.
 
 /**
- * container: Element, dessen direkte Kinder Karten mit data-index sind.
- * opts.selected(): Set ausgewählter Indizes (optional, sonst nur die gezogene Karte)
- * opts.move(indices, insertBefore): verschiebt die Einträge im Datenmodell und zeichnet neu
+ * container: element whose direct children are cards with data-index.
+ * opts.selected(): Set of selected indices (optional, otherwise only the dragged card)
+ * opts.move(indices, insertBefore): moves the entries in the data model and re-renders
  */
 export function makeSortable(container, opts) {
   let dragging = null;
@@ -40,7 +40,7 @@ export function makeSortable(container, opts) {
       if (d < bestDist) { bestDist = d; best = e.clientX < mid ? +c.dataset.index : +c.dataset.index + 1; }
     }
     if (bestDist === Infinity) {
-      // unterhalb aller Karten: ans Ende; oberhalb: an den Anfang
+      // below all cards: to the end; above: to the start
       const first = cards[0]?.getBoundingClientRect();
       best = first && e.clientY < first.top ? 0 : cards.length;
     }
@@ -81,7 +81,7 @@ export function makeSortable(container, opts) {
   });
 }
 
-/** Verschiebt Einträge eines Arrays (indices) vor Position insertBefore. Gibt neue Positionen zurück. */
+/** Moves array entries (indices) before position insertBefore. Returns their new positions. */
 export function moveItems(list, indices, insertBefore) {
   const set = new Set(indices);
   const moving = indices.map((i) => list[i]);

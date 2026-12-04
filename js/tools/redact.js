@@ -1,5 +1,5 @@
-// Schwärzen: Bereiche markieren (auch per Textsuche) und dauerhaft entfernen.
-// Betroffene Seiten werden als Bild neu aufgebaut – der verdeckte Inhalt ist danach wirklich weg.
+// Redact: mark areas (also via text search) and remove them permanently.
+// Affected pages are rebuilt as images – the covered content is really gone afterwards.
 import { el, icon } from '../util.js';
 import { t } from '../i18n.js';
 import { PDFLib, pdfjs, savePdfLib, renderPageCanvas, imagesToPdfPages, openWithPdfLib } from '../engine.js';
@@ -57,17 +57,17 @@ export default {
             let at = -1, from = 0;
             while ((at = s.indexOf(nq, from)) !== -1) {
               from = at + nq.length;
-              // Textstück-Rechteck in Ansichtskoordinaten, Teiltreffer anteilig
+              // Text item rectangle in view coordinates, partial matches proportionally
               const tx = pdfjs.Util.transform(vp.transform, item.transform);
               const fontH = Math.hypot(tx[2], tx[3]);
               const angle = Math.atan2(tx[1], tx[0]);
               const totalW = item.width * vp.scale;
-              // Anteil der Breite über die Schriftbreiten bestimmen (wie die Textebene von pdf.js)
+              // Width share from the font metrics (as the pdf.js text layer does)
               const family = tc.styles[item.fontName]?.fontFamily || 'sans-serif';
               const full = measure(item.str, family) || 1;
               const x0 = totalW * (measure(item.str.slice(0, at), family) / full);
               const x1 = totalW * (measure(item.str.slice(0, at + nq.length), family) / full);
-              // Nur waagerechten Text exakt; schräger Text bekommt ein umschließendes Rechteck
+              // Exact only for horizontal text; rotated text gets a bounding rectangle
               const cos = Math.cos(angle), sin = Math.sin(angle);
               const pts = [[x0, 0.25 * fontH], [x1, 0.25 * fontH], [x0, -fontH], [x1, -fontH]].map(([dx, dy]) => [tx[4] + dx * cos - dy * sin, tx[5] + dx * sin + dy * cos]);
               const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
@@ -97,7 +97,7 @@ export default {
       await entry.doc.commitForms();
       const src = await openWithPdfLib(entry.doc.bytes);
       const out = await PDFLib.PDFDocument.create();
-      // Metadaten übernehmen
+      // Copy metadata
       out.setTitle(src.getTitle() || '');
       out.setAuthor(src.getAuthor() || '');
       const scale = +dpi.value / 72;

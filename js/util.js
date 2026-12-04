@@ -1,8 +1,8 @@
-// Kleine Helfer für DOM, Dateien, Seitenbereiche und ZIP – ohne externe Abhängigkeiten.
+// Small helpers for DOM, files, page ranges and ZIP – no external dependencies.
 import { ICONS } from './icons.js';
 import { t } from './i18n.js';
 
-/** Erzeugt ein Element: el('button.btn.primary', { onclick }, 'Text', child) */
+/** Creates an element: el('button.btn.primary', { onclick }, 'Text', child) */
 export function el(spec, attrs = {}, ...children) {
   const [tag, ...classes] = spec.split('.');
   const node = document.createElement(tag || 'div');
@@ -28,7 +28,7 @@ export function el(spec, attrs = {}, ...children) {
   return node;
 }
 
-/** Inline-SVG eines Lucide-Icons. */
+/** Inline SVG of a Lucide icon. */
 export function icon(name, size = 18, extraClass = '') {
   const span = document.createElement('span');
   span.className = `icon ${extraClass}`.trim();
@@ -37,7 +37,7 @@ export function icon(name, size = 18, extraClass = '') {
   return span;
 }
 
-/** Icon-Schaltfläche mit Tooltip und zugänglichem Namen. */
+/** Icon button with tooltip and accessible name. */
 export function iconButton(name, label, onclick, opts = {}) {
   const b = el('button.icon-btn', { type: 'button', title: label, 'aria-label': label, onclick, ...opts.attrs });
   if (opts.className) b.classList.add(...opts.className.split(' '));
@@ -57,10 +57,10 @@ export function formatBytes(n) {
 
 export function baseName(name) { return name.replace(/\.[^.]+$/, ''); }
 
-/** Liest eine Datei als Uint8Array. */
+/** Reads a file as Uint8Array. */
 export async function readFileBytes(file) { return new Uint8Array(await file.arrayBuffer()); }
 
-/** Startet einen Download im Browser (rein lokal, kein Upload). */
+/** Starts a download in the browser (local only, no upload). */
 export function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = el('a', { href: url, download: filename, style: { display: 'none' } });
@@ -74,7 +74,7 @@ export function downloadBytes(bytes, filename, type = 'application/pdf') {
   downloadBlob(new Blob([bytes], { type }), filename);
 }
 
-/** Öffnet den Dateidialog und liefert die gewählten Dateien. */
+/** Opens the file dialog and returns the chosen files. */
 export function pickFiles({ accept = 'application/pdf,.pdf', multiple = false } = {}) {
   return new Promise((resolve) => {
     const input = el('input', { type: 'file', accept, multiple, style: { display: 'none' } });
@@ -86,8 +86,8 @@ export function pickFiles({ accept = 'application/pdf,.pdf', multiple = false } 
 }
 
 /**
- * Wandelt "1-3, 5, 8-" in eine sortierte Liste 0-basierter Seitenindizes um.
- * Leerer Text = alle Seiten. Wirft einen Fehler mit verständlicher Meldung.
+ * Turns "1-3, 5, 8-" into a sorted list of 0-based page indices.
+ * Empty text = all pages. Throws an error with a readable message.
  */
 export function parsePageRanges(text, pageCount, { keepOrder = false } = {}) {
   const groups = parseRangeGroups(text, pageCount);
@@ -96,7 +96,7 @@ export function parsePageRanges(text, pageCount, { keepOrder = false } = {}) {
   return [...new Set(flat)].sort((a, b) => a - b);
 }
 
-/** Wie parsePageRanges, aber je Komma-Gruppe eine eigene Liste ("1-3, 4-6" → [[0,1,2],[3,4,5]]). */
+/** Like parsePageRanges, but one list per comma group ("1-3, 4-6" → [[0,1,2],[3,4,5]]). */
 export function parseRangeGroups(text, pageCount) {
   const src = (text || '').trim();
   if (!src) return [Array.from({ length: pageCount }, (_, i) => i)];
@@ -126,7 +126,7 @@ export function parseRangeGroups(text, pageCount) {
   return groups;
 }
 
-/* ---------- ZIP (Methode "stored", ohne Kompression) ---------- */
+/* ---------- ZIP (method "stored", no compression) ---------- */
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -144,7 +144,7 @@ export function crc32(bytes) {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-/** Baut eine ZIP-Datei aus [{ name, bytes }]. PDFs/JPEGs sind bereits komprimiert, daher "stored". */
+/** Builds a ZIP file from [{ name, bytes }]. PDFs/JPEGs are already compressed, hence "stored". */
 export function makeZip(files) {
   const enc = new TextEncoder();
   const chunks = [];
@@ -160,7 +160,7 @@ export function makeZip(files) {
     const local = new DataView(new ArrayBuffer(30));
     local.setUint32(0, 0x04034b50, true);
     local.setUint16(4, 20, true);
-    local.setUint16(6, 0x0800, true); // UTF-8-Dateinamen
+    local.setUint16(6, 0x0800, true); // UTF-8 file names
     local.setUint16(8, 0, true);
     local.setUint16(10, dosTime, true);
     local.setUint16(12, dosDate, true);
@@ -196,7 +196,7 @@ export function makeZip(files) {
   return new Blob([...chunks, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
 }
 
-/* ---------- Rückmeldungen ---------- */
+/* ---------- Feedback ---------- */
 
 export function toast(message, kind = 'info', ms = 4000) {
   let host = document.getElementById('toasts');
@@ -206,7 +206,7 @@ export function toast(message, kind = 'info', ms = 4000) {
   setTimeout(() => { node.classList.add('leaving'); setTimeout(() => node.remove(), 300); }, ms);
 }
 
-/** Modaler Dialog. Liefert ein Promise mit dem Rückgabewert der gewählten Aktion. */
+/** Modal dialog. Returns a promise with the value of the chosen action. */
 export function modal({ title, body, actions = [], wide = false, onOpen }) {
   return new Promise((resolve) => {
     const dlg = el('dialog.modal' + (wide ? '.wide' : ''), { 'aria-label': title });
@@ -234,19 +234,19 @@ export function modal({ title, body, actions = [], wide = false, onOpen }) {
   });
 }
 
-/** Wartet einen Frame, damit Fortschrittsanzeigen gezeichnet werden. */
+/** Waits one frame so progress indicators get painted. */
 export const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
 
 export function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
-/** Hex-Farbe (#rrggbb) → {r,g,b} im Bereich 0..1 */
+/** Hex colour (#rrggbb) → {r,g,b} in the range 0..1 */
 export function hexToRgb01(hex) {
   const m = hex.replace('#', '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
   if (!m) return { r: 0, g: 0, b: 0 };
   return { r: parseInt(m[1], 16) / 255, g: parseInt(m[2], 16) / 255, b: parseInt(m[3], 16) / 255 };
 }
 
-/** Canvas → Uint8Array (PNG oder JPEG) */
+/** Canvas → Uint8Array (PNG or JPEG) */
 export function canvasToBytes(canvas, type = 'image/png', quality = 0.85) {
   return new Promise((resolve, reject) => {
     canvas.toBlob(async (blob) => {

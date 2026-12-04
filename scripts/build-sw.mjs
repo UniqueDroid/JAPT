@@ -1,5 +1,5 @@
-// Erzeugt sw.js mit der Liste aller Dateien für den Offline-Betrieb.
-// Aufruf nach jeder Änderung an App-Dateien:  node scripts/build-sw.mjs
+// Generates sw.js with the list of all files needed offline.
+// Run after every change to app files:  node scripts/build-sw.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -27,4 +27,4 @@ const out = template
   .replace('__VERSION__', version)
   .replace('__FILES__', JSON.stringify(['./', ...files], null, 2));
 fs.writeFileSync(path.join(root, 'sw.js'), out);
-console.log(`sw.js geschrieben: ${files.length} Dateien, Version ${version}`);
+console.log(`sw.js written: ${files.length} files, version ${version}`);
