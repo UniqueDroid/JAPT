@@ -68,6 +68,11 @@ class App {
 
   renderTabbar() {
     const bar = clear(this.tabbar);
+    // Brand logo (docs/brand, copied to icons/brand) – light and dark variant, mark only on narrow screens
+    const brand = el('span.brand', { title: 'JAPT – Just Another PDF Tool' },
+      el('img.brand-logo.brand-light', { src: 'icons/brand/japt-logo.svg', alt: 'JAPT', width: 57, height: 20 }),
+      el('img.brand-logo.brand-dark', { src: 'icons/brand/japt-logo-dark.svg', alt: 'JAPT', width: 57, height: 20 }),
+      el('img.brand-mark', { src: 'icons/brand/japt-mark.svg', alt: 'JAPT', width: 20, height: 20 }));
     const home = iconButton('house', t('home'), () => this.showHome(), { className: 'tab-home' + (this.view === 'home' ? ' active' : '') });
     const tabs = el('div.tabs', { role: 'tablist', 'aria-label': t('openDocs') });
     for (const entry of this.docs) {
@@ -95,7 +100,7 @@ class App {
     const themeBtn = iconButton(this.isDark() ? 'sun' : 'moon', t('theme.toggle'), () => this.toggleTheme());
     const langBtn = el('button.lang-btn', { type: 'button', title: t('language'), 'aria-label': t('language'), onclick: () => this.cycleLang() }, icon('languages', 16), el('span', {}, getLang().toUpperCase()));
     const help = iconButton('info', t('about'), () => this.showAbout());
-    bar.append(home, tabs, el('div.spacer'), offline, langBtn, help, themeBtn);
+    bar.append(brand, home, tabs, el('div.spacer'), offline, langBtn, help, themeBtn);
   }
 
   renderModebar() {

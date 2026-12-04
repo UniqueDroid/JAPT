@@ -92,6 +92,11 @@ kbd { font: 11px/1 var(--font); color: var(--text-muted); border: 1px solid var(
 .app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 
 /* ---------- Tab bar ---------- */
+.brand { display: flex; align-items: center; flex: none; padding: 0 10px 0 6px; user-select: none; }
+.brand img { display: block; height: 20px; width: auto; }
+.brand-dark, .brand-mark { display: none !important; }
+[data-theme="dark"] .brand-light { display: none !important; }
+[data-theme="dark"] .brand-dark { display: block !important; }
 .tabbar {
   height: var(--tabbar-h); flex: none; display: flex; align-items: center; gap: 4px;
   padding: 0 8px; background: var(--bg-chrome); user-select: none;
@@ -478,6 +483,8 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
   .cmd kbd { display: none; }
   .page-column { padding-left: 64px; padding-right: 12px; }
   .tab { min-width: 90px; }
+  .brand .brand-logo { display: none !important; }
+  .brand .brand-mark { display: block !important; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media print { .app { display: none; } }
