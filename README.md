@@ -7,6 +7,15 @@
 
 Ein unaufgeregtes Werkzeug für PDF-Dateien.
 
+**Webseite:** [uniquedroid.github.io/japt](https://uniquedroid.github.io/japt/) · **Live-Demo:** [uniquedroid.github.io/japt/live-demo](https://uniquedroid.github.io/japt/live-demo/) – läuft komplett im Browser, ohne Upload.
+
+## Webseite
+
+Die Seite liegt in [`docs/`](docs/) und wird über GitHub Pages (Branch `main`, Ordner `/docs`) ausgeliefert:
+
+- [`docs/index.html`](docs/index.html) – Startseite
+- [`docs/live-demo/index.html`](docs/live-demo/index.html) – Live-Demo (pdf-lib, PDF.js, JSZip)
+
 ## Design
 
 Logo, Farben, Schriften und Header liegen unter [`docs/brand/`](docs/brand/):
