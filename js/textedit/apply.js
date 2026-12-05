@@ -5,7 +5,7 @@ import { PDFLib } from '../engine.js';
 import { hexString, nameToken, num } from './lexer.js';
 import { t } from '../i18n.js';
 
-const { PDFName, StandardFonts } = PDFLib;
+const { PDFName, PDFArray, StandardFonts } = PDFLib;
 const N = (s) => PDFName.of(s);
 const enc = new TextEncoder();
 
@@ -79,25 +79,40 @@ export async function applyTextEdits(doc, analyses, edits) {
       fallbackLines++;
     }
 
-    // Splice from the end so earlier offsets stay valid, then store each changed stream.
-    for (const [si, list2] of splices) {
-      const stream = analysis.streams[si];
-      list2.sort((a, b) => b.start - a.start);
-      let bytes = stream.bytes;
-      for (const s of list2) {
-        const ins = enc.encode(s.text);
-        const next = new Uint8Array(bytes.length - (s.end - s.start) + ins.length);
-        next.set(bytes.subarray(0, s.start), 0);
-        next.set(ins, s.start);
-        next.set(bytes.subarray(s.end), s.start + ins.length);
-        bytes = next;
-      }
-      const ref = doc.context.register(doc.context.flateStream(bytes));
-      if (stream.slot.kind === 'single') page.node.set(N('Contents'), ref);
-      else stream.slot.array.set(stream.slot.index, ref);
-    }
+    commitSplices(doc, page, analysis, splices);
   }
   return { fallbackLines };
+}
+
+/**
+ * Applies byte-range replacements to a page's content streams and stores the changed streams.
+ * splices: Map stream index → [{ start, end, text }]
+ */
+export function commitSplices(doc, page, analysis, splices) {
+  for (const [si, list] of splices) {
+    const stream = analysis.streams[si];
+    list.sort((a, b) => b.start - a.start); // from the end, so earlier offsets stay valid
+    let bytes = stream.bytes;
+    for (const s of list) {
+      const ins = enc.encode(s.text);
+      const next = new Uint8Array(bytes.length - (s.end - s.start) + ins.length);
+      next.set(bytes.subarray(0, s.start), 0);
+      next.set(ins, s.start);
+      next.set(bytes.subarray(s.end), s.start + ins.length);
+      bytes = next;
+    }
+    const ref = doc.context.register(doc.context.flateStream(bytes));
+    // pdf-lib may have wrapped /Contents into an array meanwhile (adding resources normalizes the
+    // page), so find the original stream where it is now.
+    const contents = page.node.context.lookup(page.node.get(N('Contents')));
+    if (contents instanceof PDFArray) {
+      const idx = contents.asArray().findIndex((item) => page.node.context.lookup(item) === stream.source);
+      if (idx < 0) throw new Error('content stream moved');
+      contents.set(idx, ref);
+    } else {
+      page.node.set(N('Contents'), ref);
+    }
+  }
 }
 
 /** Byte range and replacement that put `bytes` in place of the run's text operand(s). */

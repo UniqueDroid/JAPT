@@ -15,13 +15,14 @@ export default {
   kind: 'panel',
   needsDoc: true,
   keywords: 'text ändern bearbeiten korrigieren edit change correct tippfehler typo ersetzen',
-  open({ app, entry }, body) {
+  open({ app, entry, focus }, body) {
     const viewer = entry.viewer;
     const root = viewer.root;
     let lib = null;
     let analyses = new Map();
     const edits = new Map(); // `${page}:${lineId}` → { page, line, text }
     let layers = [];
+    let boxes = [];
     let closed = false;
 
     const status = el('p.small', { 'aria-live': 'polite' });
@@ -68,7 +69,9 @@ export default {
           for (const line of a.lines) {
             if (!line.editable) { locked++; continue; }
             lines++;
-            layer.append(lineBox(i, line, vp));
+            const box = lineBox(i, line, vp);
+            layer.append(box);
+            boxes.push({ page: i, line, box });
           }
           viewer.pages[i]?.overlay.append(layer);
           layers.push(layer);
@@ -165,6 +168,7 @@ export default {
     function clearLayers() {
       for (const l of layers) l.remove();
       layers = [];
+      boxes = [];
     }
 
     async function apply() {
@@ -200,7 +204,12 @@ export default {
       status,
       discardBtn,
       applyBtn);
-    init();
+    init().then(() => {
+      // Opened from the context menu: start editing the line under the pointer.
+      if (!focus) return;
+      const hit = boxes.find((b) => b.page === focus.page && focus.x >= b.line.bbox[0] && focus.x <= b.line.bbox[2] && focus.y >= b.line.bbox[1] && focus.y <= b.line.bbox[3]);
+      if (hit) { hit.box.scrollIntoView({ block: 'nearest' }); openEditor(hit.page, hit.line, hit.box); }
+    });
 
     return () => {
       closed = true;

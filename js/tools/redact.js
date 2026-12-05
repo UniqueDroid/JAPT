@@ -21,7 +21,7 @@ export default {
   kind: 'panel',
   needsDoc: true,
   keywords: 'schwärzen redact anonymisieren dsgvo zensieren',
-  open({ app, entry }, body) {
+  open({ app, entry, rects: presetRects }, body) {
     const status = el('p.small', { 'aria-live': 'polite' });
     const editor = new OverlayEditor(entry, {
       drawRects: true,
@@ -134,6 +134,8 @@ export default {
       el('button.btn.block', { type: 'button', onclick: () => editor.clear() }, icon('eraser', 16), t('redact.clear')),
       status,
       applyBtn);
+    for (const r of presetRects || []) editor.add({ page: r.page, type: 'rect', x: r.x, y: r.y, w: r.w, h: r.h });
+    editor.select(null);
     editor.onChange();
     term.addEventListener('keydown', (e) => { if (e.key === 'Enter') findAndMark(); });
     return () => editor.detach();

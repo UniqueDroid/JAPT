@@ -6,6 +6,7 @@ import { Viewer } from './viewer.js';
 import { TOOLS, toolById } from './tools/index.js';
 import { renderPageCanvas, pdfjs, deniedPermissions } from './engine.js';
 import { VERSION } from './version.js';
+import { installContextMenu } from './context-menu.js';
 
 const MODES = [
   { id: 'all', label: 'mode.all' },
@@ -489,6 +490,7 @@ class App {
       onScaleChange: (s) => { if (entry === this.active && this.zoomLabel) this.zoomLabel.textContent = `${Math.round(s * 100)}%`; },
     });
     await entry.viewer.init();
+    installContextMenu(this, entry);
     doc.on((type, detail) => {
       if (type === 'replaced') {
         entry.viewer.reloadPromise = entry.viewer.reload().then(() => {
