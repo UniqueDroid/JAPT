@@ -6,6 +6,7 @@ import { Viewer } from './viewer.js';
 import { TOOLS, toolById } from './tools/index.js';
 import { renderPageCanvas, pdfjs, deniedPermissions } from './engine.js';
 import { VERSION } from './version.js';
+import { listRecent, rememberRecent, getRecentBytes, removeRecent, clearRecent, recentEnabled, setRecentEnabled } from './recent.js';
 import { installContextMenu } from './context-menu.js';
 
 const MODES = [
@@ -186,8 +187,10 @@ class App {
 
     const grid = el('div.tile-grid');
     for (const tool of TOOLS) grid.append(this.toolTile(tool));
+    const recentHost = el('section.home-section.recent-host');
+    requestAnimationFrame(() => this.fillRecent());
     return el('div.home', {}, el('div.home-inner', {},
-      drop, recent,
+      drop, recent, recentHost,
       el('section.home-section', {}, el('h2', {}, t('tools.all')), grid)));
   }
 
@@ -496,9 +499,11 @@ class App {
         entry.viewer.reloadPromise = entry.viewer.reload().then(() => {
           if (entry === this.active) { this.renderTabbar(); this.renderRight(); this.renderRail(); this.updateBanner(entry); }
         });
+        this.rememberSoon(entry);
       }
     });
     this.docs.push(entry);
+    this.rememberSoon(entry, 0);
     if (activate) this.activate(entry);
     else this.renderTabbar();
     return entry;
@@ -573,6 +578,7 @@ class App {
       }
       doc.dirty = false;
       this.renderTabbar();
+      this.rememberSoon(entry, 0);
       toast(t('saved', { name }), 'success');
     } catch (e) {
       if (e?.name === 'AbortError') return;
@@ -610,6 +616,65 @@ class App {
     const label = await entry.doc.undo();
     this.renderTabbar();
     toast(t('undone', { label }));
+  }
+
+  /* ---------------- Recently used ---------------- */
+
+  /** Saves the document's current state in the recent list (debounced, in the background). */
+  rememberSoon(entry, delay = 1500) {
+    if (!recentEnabled()) return;
+    clearTimeout(entry.rememberTimer);
+    entry.rememberTimer = setTimeout(async () => {
+      if (!this.docs.includes(entry)) return;
+      try {
+        const bytes = await entry.doc.bytesForSave();
+        let thumb = entry.recentThumb;
+        if (!thumb || entry.thumbFor !== entry.doc.bytes) {
+          const page = await entry.doc.pdf.getPage(1);
+          const vp = page.getViewport({ scale: 1 });
+          const { canvas } = await renderPageCanvas(page, 96 / Math.max(vp.width, vp.height));
+          thumb = canvas.toDataURL('image/jpeg', 0.7);
+          entry.recentThumb = thumb;
+          entry.thumbFor = entry.doc.bytes;
+        }
+        await rememberRecent(bytes, { name: entry.doc.name, pages: entry.doc.numPages, thumb });
+        if (this.view === 'home') this.fillRecent();
+      } catch (e) { console.warn('recent', e); }
+    }, delay);
+  }
+
+  /** Fills the "Recently used" section on the home screen. */
+  async fillRecent() {
+    const host = this.center.querySelector('.recent-host');
+    if (!host) return;
+    const items = await listRecent();
+    clear(host);
+    if (!items.length) return;
+    const fmtDate = (ms) => new Date(ms).toLocaleString(getLang() === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const list = el('div.recent-list', { role: 'list' });
+    for (const it of items) {
+      list.append(el('div.recent-card', { role: 'listitem' },
+        el('button.recent-open', { type: 'button', title: it.name, onclick: () => this.openRecent(it) },
+          it.thumb ? el('img.recent-thumb', { src: it.thumb, alt: '' }) : el('span.recent-thumb', {}, icon('file-text', 20)),
+          el('span.recent-text', {},
+            el('span.recent-name', {}, it.name),
+            el('small', {}, `${it.pages} ${t('pages')} · ${formatBytes(it.size)} · ${fmtDate(it.updated)}`))),
+        iconButton('x', t('recent.remove', { name: it.name }), async () => { await removeRecent(it.id); this.fillRecent(); }, { className: 'recent-remove', size: 15 })));
+    }
+    host.append(
+      el('div.section-head', {},
+        el('h2', {}, t('recent.title')),
+        el('button.link-btn', { type: 'button', onclick: async () => { await clearRecent(); this.fillRecent(); } }, t('recent.clear'))),
+      list,
+      el('p.muted.small', {}, icon('shield-check', 14), ' ', t('recent.note')));
+  }
+
+  async openRecent(item) {
+    const open = this.docs.find((d) => d.doc.name === item.name);
+    if (open) { this.activate(open); return; }
+    const bytes = await getRecentBytes(item.id);
+    if (!bytes) { toast(t('recent.gone'), 'error'); await removeRecent(item.id); this.fillRecent(); return; }
+    await this.openBytes(item.name, new Uint8Array(bytes));
   }
 
   /* ---------------- Tools ---------------- */
@@ -717,6 +782,7 @@ class App {
       { id: 'theme', label: t('theme.toggle'), icon: this.isDark() ? 'sun' : 'moon', run: () => this.toggleTheme() },
       { id: 'lang', label: t('language'), icon: 'languages', run: () => this.cycleLang() },
       { id: 'install', label: t('install'), icon: 'download', when: !this.isInstalled(), run: () => this.install() },
+      { id: 'recent', label: recentEnabled() ? t('recent.off') : t('recent.on'), icon: 'file-stack', run: async () => { await setRecentEnabled(!recentEnabled()); toast(recentEnabled() ? t('recent.turnedOn') : t('recent.turnedOff')); if (this.view === 'home') this.fillRecent(); } },
       { id: 'about', label: t('about'), icon: 'info', run: () => this.showAbout() },
     ].filter((c) => c.when !== false);
   }
