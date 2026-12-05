@@ -456,6 +456,16 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .dropzone-overlay p { margin: 0; color: var(--text); font-weight: 600; }
 .print-frame { position: fixed; width: 0; height: 0; border: 0; visibility: hidden; }
 
+/* Edit text */
+.te-layer { position: absolute; inset: 0; pointer-events: none; }
+.te-line { position: absolute; pointer-events: auto; cursor: text; border-radius: 2px; outline: 1px solid transparent; outline-offset: 1px; }
+.te-show-all .te-line { outline: 1px dashed rgb(142 78 230 / .45); }
+.te-line:hover, .te-line:focus-visible { outline: 2px solid #8e4ee6; background: rgb(142 78 230 / .06); box-shadow: none; }
+.te-line.edited { outline: 1px solid #8e4ee6; }
+.te-preview, .te-editor { position: absolute; left: 0; top: 0; min-width: 100%; min-height: 100%; white-space: pre; background: #fff; padding: 0 1px; }
+.te-editor { outline: 2px solid #8e4ee6; z-index: 2; cursor: text; }
+.te-active .textLayer { pointer-events: none; }
+
 /* Password fields (Protect PDF) */
 .pw-wrap { position: relative; display: flex; }
 .pw-wrap .input { padding-right: 40px; }

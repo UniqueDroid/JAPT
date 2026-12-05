@@ -236,6 +236,26 @@ const de = {
   'perm.assemble': 'Seiten zusammenstellen',
   'err.restricted': 'Dieses PDF erlaubt keine Änderungen. Mit „Schutz entfernen“ und dem Besitzer-Passwort lässt es sich freischalten.',
   'err.restrictedFile': '„{name}" erlaubt keine Änderungen und kann nicht verarbeitet werden.',
+  // Edit text
+  'tool.editText': 'Text bearbeiten',
+  'tool.editText.desc': 'Vorhandenen Text direkt im PDF ändern – Schrift, Größe und Farbe bleiben erhalten.',
+  'te.showAll': 'Bearbeitbare Textzeilen anzeigen',
+  'te.apply': 'Änderungen übernehmen',
+  'te.discard': 'Alle Änderungen verwerfen',
+  'te.count': '{n} Zeilen geändert – noch nicht übernommen',
+  'te.none': 'Noch keine Änderungen.',
+  'te.analyzing': 'Text wird erkannt …',
+  'te.cannotOpen': 'Der Text dieses PDFs kann nicht bearbeitet werden.',
+  'te.howto': 'Klicke auf eine Textzeile und tippe den neuen Text. Enter bestätigt, Esc bricht ab. Mit „Änderungen übernehmen“ wird alles ins PDF geschrieben.',
+  'te.noText': 'Auf diesen Seiten wurde kein bearbeitbarer Text gefunden. Gescannte Seiten bestehen nur aus Bildern.',
+  'te.forms': '{n} eingebettete Grafikgruppen enthalten möglicherweise Text, der hier nicht bearbeitet werden kann.',
+  'te.locked': '{n} Zeilen (unsichtbarer Text, z. B. aus Texterkennung, oder senkrechte Schrift) sind nicht bearbeitbar.',
+  'te.limits': 'Längerer Text wird nicht umbrochen und kann Folgendes überlappen. Zeichen, die in der eingebetteten Schrift fehlen, werden in einer ähnlichen Standardschrift gesetzt.',
+  'te.lineLabel': 'Text bearbeiten: {text}',
+  'te.editorLabel': 'Neuer Text',
+  'te.fallback': 'In {n} Zeilen fehlten Zeichen in der eingebetteten Schrift – sie wurden in einer ähnlichen Standardschrift gesetzt.',
+  'te.discarded': '{n} nicht übernommene Textänderungen wurden verworfen.',
+  'te.cannotEncode': 'Die Zeichen {chars} lassen sich in „{text}“ nicht darstellen (weder in der eingebetteten Schrift noch in den Standardschriften).',
 };
 
 const en = {
@@ -434,6 +454,26 @@ const en = {
   'perm.assemble': 'Assembling pages',
   'err.restricted': 'This PDF does not allow changes. Use “Remove protection” with the owner password to unlock it.',
   'err.restrictedFile': '“{name}” does not allow changes and cannot be processed.',
+  // Edit text
+  'tool.editText': 'Edit text',
+  'tool.editText.desc': 'Change existing text directly in the PDF – font, size and colour are kept.',
+  'te.showAll': 'Show editable text lines',
+  'te.apply': 'Apply changes',
+  'te.discard': 'Discard all changes',
+  'te.count': '{n} lines changed – not applied yet',
+  'te.none': 'No changes yet.',
+  'te.analyzing': 'Finding text …',
+  'te.cannotOpen': 'The text of this PDF cannot be edited.',
+  'te.howto': 'Click a line of text and type the new text. Enter confirms, Esc cancels. “Apply changes” writes everything into the PDF.',
+  'te.noText': 'No editable text was found on these pages. Scanned pages consist of images only.',
+  'te.forms': '{n} embedded graphic groups may contain text that cannot be edited here.',
+  'te.locked': '{n} lines (invisible text, e.g. from OCR, or vertical writing) cannot be edited.',
+  'te.limits': 'Longer text does not wrap and may overlap what follows. Characters missing from the embedded font are set in a similar standard font.',
+  'te.lineLabel': 'Edit text: {text}',
+  'te.editorLabel': 'New text',
+  'te.fallback': '{n} lines needed characters the embedded font does not have – they were set in a similar standard font.',
+  'te.discarded': '{n} unapplied text changes were discarded.',
+  'te.cannotEncode': 'The characters {chars} cannot be shown in “{text}” (neither in the embedded font nor in the standard fonts).',
 };
 
 const CATALOGS = { de, en };

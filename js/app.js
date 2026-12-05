@@ -491,7 +491,7 @@ class App {
     await entry.viewer.init();
     doc.on((type, detail) => {
       if (type === 'replaced') {
-        entry.viewer.reload().then(() => {
+        entry.viewer.reloadPromise = entry.viewer.reload().then(() => {
           if (entry === this.active) { this.renderTabbar(); this.renderRight(); this.renderRail(); this.updateBanner(entry); }
         });
       }

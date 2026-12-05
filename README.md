@@ -23,6 +23,7 @@ all locally in your browser, also offline. No uploads, no account, no telemetry.
 | Area | Tool | What it does |
 |---|---|---|
 | Read | Viewer | Continuous view, zoom (Ctrl+mouse wheel), rotate view, text selection, full-text search, bookmarks, attachments, document properties, links, hand tool, printing |
+| Edit | Edit text | Click a line of existing text and retype it in place. The change is written into the page's content stream: the original font, size, colour and spacing are kept; characters the embedded font lacks are set in the closest standard font. Several lines per page, applied in one step |
 | Sign | Fill & Sign | Fill in form fields directly; place, move and resize text, dates, check marks and signatures (draw, type or image); optionally flatten the form |
 | | Redact | Drag out areas or mark search terms automatically; affected pages are rebuilt as images, so the content is really removed |
 | | Protect a PDF | Encrypt with a password to open (AES-256, optionally AES-128) and restrict printing, copying, changing, commenting, form filling and page assembly with an owner password |
@@ -48,6 +49,13 @@ The interface is available in English and German and follows the browser languag
 Password-protected PDFs open after entering the password. Editing tools work on them as long as the file allows changes; the result is saved without encryption (JAPT says so), and **Protect a PDF** adds protection again. Files whose permissions forbid changes are only edited after **Remove protection** with the owner password.
 
 Restrictions (no printing, no copying, …) are an instruction to PDF programs and can be bypassed technically; only the password to open really protects the content. The tool says so too.
+
+### Edit text – limits
+
+- Text keeps its position: longer text does not wrap and may overlap what follows; nothing reflows.
+- Text inside embedded graphic groups (Form XObjects), invisible OCR text and vertical writing are not editable.
+- Characters neither the embedded font nor the standard fonts (Latin, WinAnsi) can draw are refused with a message.
+- Scanned pages need OCR first.
 
 ### Planned
 
@@ -128,6 +136,7 @@ js/i18n.js              English and German strings
 js/util.js              DOM helpers, page ranges, ZIP, dialogs
 js/version.js           app version (set by the release workflow)
 js/tools/*.js           one module per tool, catalogue in tools/index.js
+js/textedit/            content stream lexer, font decoding and rewrite for "Edit text"
 vendor/                 pdf.js 6.5 (legacy build), @cantoo/pdf-lib 2.11 (pdf-lib fork with encryption), with licences
 sw.js                   service worker (generated)
 scripts/                build-sw.mjs, build-icons.mjs, check.mjs
