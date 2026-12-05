@@ -24,6 +24,7 @@ all locally in your browser, also offline. No uploads, no account, no telemetry.
 |---|---|---|
 | Read | Viewer | Continuous view, zoom (Ctrl+mouse wheel), rotate view, text selection, full-text search, bookmarks, attachments, document properties, links, hand tool, printing |
 | Edit | Edit text | Click a line of existing text and retype it in place. The change is written into the page's content stream: the original font, size, colour and spacing are kept; characters the embedded font lacks are set in the closest standard font. Several lines per page, applied in one step |
+| | Context menu | Right-click (or Shift+F10) on a page: copy, highlight, underline or strike out selected text, delete or edit it, redact it; edit, highlight or delete a line; replace, save or delete an image; add text, rotate, insert or delete the page, save the page as an image |
 | Sign | Fill & Sign | Fill in form fields directly; place, move and resize text, dates, check marks and signatures (draw, type or image); optionally flatten the form |
 | | Redact | Drag out areas or mark search terms automatically; affected pages are rebuilt as images, so the content is really removed |
 | | Protect a PDF | Encrypt with a password to open (AES-256, optionally AES-128) and restrict printing, copying, changing, commenting, form filling and page assembly with an owner password |
