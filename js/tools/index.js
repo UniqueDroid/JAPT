@@ -14,6 +14,7 @@ import fillSign from './fill-sign.js';
 import redact from './redact.js';
 import metadata from './metadata.js';
 import protect from './protect.js';
+import editText from './edit-text.js';
 import unlock from './unlock.js';
 
 export const HUE = {
@@ -23,6 +24,7 @@ export const HUE = {
 
 export const TOOLS = [
   { ...fillSign, hue: HUE.purple, modes: ['edit', 'sign'] },
+  { ...editText, hue: HUE.purple, modes: ['edit'] },
   { ...combine, hue: HUE.blue, modes: ['edit', 'convert'] },
   { ...organize, hue: HUE.green, modes: ['edit'] },
   { ...split, hue: HUE.orange, modes: ['edit', 'convert'] },
