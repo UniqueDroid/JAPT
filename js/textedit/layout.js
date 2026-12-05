@@ -30,17 +30,17 @@ function inherited(node, key) {
   return undefined;
 }
 
-/** The page's content streams: [{ bytes, slot }] where slot says how to replace the stream later. */
+/** The page's content streams: [{ bytes, source }] – source is the stream object, to find and replace it later. */
 export function pageStreams(page) {
   const node = page.node;
   const raw = node.get(N('Contents'));
   const contents = node.context.lookup(raw);
   const out = [];
-  if (contents instanceof PDFStream) out.push({ bytes: streamBytes(contents), slot: { kind: 'single' } });
+  if (contents instanceof PDFStream) out.push({ bytes: streamBytes(contents), source: contents });
   else if (contents instanceof PDFArray) {
-    contents.asArray().forEach((item, index) => {
+    contents.asArray().forEach((item) => {
       const s = node.context.lookup(item);
-      if (s instanceof PDFStream) out.push({ bytes: streamBytes(s), slot: { kind: 'array', array: contents, index } });
+      if (s instanceof PDFStream) out.push({ bytes: streamBytes(s), source: s });
     });
   }
   return out;
@@ -80,6 +80,7 @@ export function analyzePage(page) {
 
   const streams = pageStreams(page).map((s) => ({ ...s, ops: lexContent(s.bytes) }));
   const runs = [];
+  const images = [];
   let skippedForms = 0;
   let gs = { ctm: I, fill: { comps: [0] } };
   const stack = [];
@@ -96,19 +97,22 @@ export function analyzePage(page) {
     let adv = 0;
     let text = '';
     const pieces = extraArr || [strArg];
+    const chars = []; // { ch, x0, x1 } in text space, relative to the run start
     for (const piece of pieces) {
       if (piece.t === 'num') { adv -= (piece.v / 1000) * ts.size * ts.Th; continue; }
       if (piece.t !== 'str') continue;
       for (const g of font.decode(piece.bytes)) {
         text += g.uni;
+        const x0 = adv;
         adv += ((g.w / 1000) * ts.size + ts.Tc + (g.space ? ts.Tw : 0)) * ts.Th;
+        for (const ch of g.uni) chars.push({ ch, x0, x1: adv });
       }
     }
     Tm = mul([1, 0, 0, 1, adv, 0], Tm);
     const m = mul(start, gs.ctm);
     runs.push({
       stream, opIndex, op, font, fontName: ts.fontName, size: ts.size, Tc: ts.Tc, Th: ts.Th, Ts: ts.Ts, Tr: ts.Tr,
-      matrix: m, adv, text, bt, color: cssColor(gs.fill),
+      matrix: m, adv, text, chars, bt, color: cssColor(gs.fill),
     });
   };
 
@@ -143,15 +147,24 @@ export function analyzePage(page) {
         case '"': ts.Tw = a[0]?.v ?? ts.Tw; ts.Tc = a[1]?.v ?? ts.Tc; Tlm = mul([1, 0, 0, 1, 0, -ts.TL], Tlm); Tm = Tlm; if (a[2]?.t === 'str') show(si, oi, o, a[2]); break;
         case 'Do': {
           const x = xobjects instanceof PDFDict && a[0]?.t === 'name' ? xobjects.lookup(N(a[0].v)) : null;
-          if (x instanceof PDFStream && x.dict.lookup(N('Subtype'))?.decodeText?.() === 'Form') skippedForms++;
+          const sub = x instanceof PDFStream ? x.dict.lookup(N('Subtype'))?.decodeText?.() : null;
+          if (sub === 'Form') skippedForms++;
+          if (sub === 'Image') images.push(imageEntry(si, oi, o, gs.ctm, 'xobject', a[0].v));
           break;
         }
+        case 'BI': images.push(imageEntry(si, oi, o, gs.ctm, 'inline')); break;
         default: break;
       }
     });
   });
 
-  return { streams, lines: groupLines(runs), skippedForms };
+  return { streams, lines: groupLines(runs), images, skippedForms };
+}
+
+function imageEntry(stream, opIndex, op, ctm, kind, name) {
+  const pts = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y]) => apply(ctm, x, y));
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  return { stream, opIndex, op, kind, name, ctm, bbox: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
 }
 
 /** Joins neighbouring runs on the same baseline, in the same font, size and colour into lines. */
@@ -164,13 +177,17 @@ function groupLines(runs) {
       const inv = invert(cur.matrix);
       const [x] = apply(inv, ...apply(r.matrix, 0, 0));
       const gap = x - cur.end;
-      if (gap > 0.15 * cur.size * cur.Th && !/\s$/.test(cur.text) && !/^\s/.test(r.text)) cur.text += ' ';
+      if (gap > 0.15 * cur.size * cur.Th && !/\s$/.test(cur.text) && !/^\s/.test(r.text)) {
+        cur.text += ' ';
+        cur.chars.push({ ch: ' ', x0: cur.end, x1: x, synthetic: true });
+      }
       cur.text += r.text;
+      for (const c of r.chars) cur.chars.push({ ch: c.ch, x0: x + c.x0, x1: x + c.x1 });
       cur.runs.push(r);
       cur.end = x + r.adv;
       continue;
     }
-    cur = { runs: [r], text: r.text, font: r.font, fontName: r.fontName, size: r.size, Th: r.Th, Ts: r.Ts, matrix: r.matrix, end: r.adv, color: r.color, Tr: r.Tr, bt: r.bt, stream: r.stream };
+    cur = { runs: [r], text: r.text, chars: r.chars.map((c) => ({ ...c })), font: r.font, fontName: r.fontName, size: r.size, Th: r.Th, Ts: r.Ts, matrix: r.matrix, end: r.adv, color: r.color, Tr: r.Tr, bt: r.bt, stream: r.stream };
     lines.push(cur);
   }
   return lines.map((l, id) => finishLine(l, id)).filter((l) => l.text.trim());
@@ -198,9 +215,22 @@ function finishLine(l, id) {
   if (l.Tr === 3 || l.Tr === 7) reason = 'invisible';
   else if (f.problems.includes('vertical')) reason = 'vertical';
   return {
-    id, runs: l.runs, text: l.text, font: f, fontName: l.fontName, size: l.size, matrix: l.matrix, color: l.color,
+    id, runs: l.runs, text: l.text, chars: l.chars, font: f, fontName: l.fontName, size: l.size, matrix: l.matrix, color: l.color,
     bbox: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
     origin: apply(l.matrix, 0, l.Ts), fontSizeUser, rotation, width: l.end,
-    editable: !reason, reason,
+    editable: !reason, reason, Ts: l.Ts,
   };
+}
+
+/** Indices of the line's characters whose middle lies inside a user-space rectangle. */
+export function charsInRect(line, [x1, y1, x2, y2]) {
+  const inv = invert(line.matrix);
+  const pts = [[x1, y1], [x2, y1], [x1, y2], [x2, y2]].map(([x, y]) => apply(inv, x, y));
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const lo = Math.min(...xs), hi = Math.max(...xs), ylo = Math.min(...ys), yhi = Math.max(...ys);
+  const top = line.font.ascent * line.size + line.Ts, bottom = line.font.descent * line.size + line.Ts;
+  if (yhi < bottom || ylo > top) return [];
+  const out = [];
+  line.chars.forEach((c, i) => { const mid = (c.x0 + c.x1) / 2; if (mid >= lo && mid <= hi) out.push(i); });
+  return out;
 }
