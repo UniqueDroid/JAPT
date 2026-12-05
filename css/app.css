@@ -358,6 +358,20 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .recent { display: flex; flex-wrap: wrap; gap: 8px; }
 .recent-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-surface); cursor: pointer; }
 .recent-item small { color: var(--text-muted); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.section-head h2 { margin: 0; }
+.recent-host:empty { display: none; }
+.recent-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.recent-card { position: relative; display: flex; align-items: stretch; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-surface); }
+.recent-card:hover { border-color: var(--border-strong); }
+.recent-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 36px 8px 8px; border: 0; background: none; cursor: pointer; text-align: left; border-radius: 10px; }
+.recent-thumb { width: 38px; height: 50px; flex: none; object-fit: contain; background: #fff; box-shadow: var(--shadow-page); display: grid; place-items: center; color: var(--text-muted); }
+.recent-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.recent-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.recent-text small { color: var(--text-muted); font-size: 12px; }
+.recent-remove { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; opacity: 0; }
+.recent-card:hover .recent-remove, .recent-remove:focus-visible { opacity: 1; }
+.recent-host > p.small { display: flex; align-items: center; gap: 4px; margin: 10px 0 0; }
 
 /* ---------- Workspaces ---------- */
 .workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg-canvas); }

@@ -161,6 +161,7 @@ Icons come from [Lucide](https://lucide.dev). To add one, put its name in `scrip
 
 - Files are only read with `File.arrayBuffer()` and processed in memory. Results leave the browser only as downloads.
 - The service worker caches app files only, never documents.
+- **Recently used** PDFs (at most 12, up to 100 MB each) are kept in this browser's IndexedDB so they can be reopened from the home screen. They never leave the device; remove single entries, clear the list, or turn it off in the menu (turning it off also deletes the stored files).
 - `localStorage` holds at most the theme, the language and – only if you explicitly tick the box – your own signature. Passwords are never stored; they stay in memory while the document is open.
 - The CSP (`connect-src 'self' blob: data:`) prevents code from sending data to other servers.
 

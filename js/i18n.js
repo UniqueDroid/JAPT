@@ -16,7 +16,7 @@ const de = {
   'about.text': 'JAPT ist ein PDF-Werkzeug, das vollständig im Browser läuft. Es gibt keinen Server, der deine Dateien sieht.',
   'about.p1': 'Keine Uploads: Dateien werden nur lokal verarbeitet.',
   'about.p2': 'Offline nutzbar: Nach dem ersten Aufruf ist alles zwischengespeichert.',
-  'about.p3': 'Kein Konto, keine Telemetrie, keine Cookies.',
+  'about.p3': 'Kein Konto, keine Telemetrie, keine Cookies. Zuletzt verwendete PDFs bleiben nur in diesem Browser (abschaltbar).',
   'about.licenses': 'Verwendet pdf.js (Apache-2.0), pdf-lib (MIT) und Lucide-Icons (ISC).',
   'about.shortcuts': 'Tastenkürzel: Strg+O öffnen · Strg+S speichern · Strg+F suchen · Strg+K Befehle · Strg+Z rückgängig · Strg +/− zoomen',
   'update.ready': 'Eine neue Version ist bereit – zum Aktualisieren die Seite neu laden.',
@@ -256,6 +256,16 @@ const de = {
   'te.fallback': 'In {n} Zeilen fehlten Zeichen in der eingebetteten Schrift – sie wurden in einer ähnlichen Standardschrift gesetzt.',
   'te.discarded': '{n} nicht übernommene Textänderungen wurden verworfen.',
   'te.cannotEncode': 'Die Zeichen {chars} lassen sich in „{text}“ nicht darstellen (weder in der eingebetteten Schrift noch in den Standardschriften).',
+  // Recently used
+  'recent.title': 'Zuletzt verwendet',
+  'recent.clear': 'Liste leeren',
+  'recent.remove': '„{name}“ aus der Liste entfernen',
+  'recent.note': 'Diese Dateien liegen nur in diesem Browser auf deinem Gerät. Abschalten im Menü.',
+  'recent.gone': 'Die Datei ist nicht mehr gespeichert.',
+  'recent.on': 'Zuletzt verwendete Dateien merken',
+  'recent.off': 'Zuletzt verwendete nicht mehr merken',
+  'recent.turnedOn': 'Zuletzt verwendete Dateien werden gemerkt.',
+  'recent.turnedOff': 'Liste abgeschaltet und geleert.',
 };
 
 const en = {
@@ -274,7 +284,7 @@ const en = {
   'about.text': 'JAPT is a PDF tool that runs entirely in your browser. There is no server that sees your files.',
   'about.p1': 'No uploads: files are processed locally only.',
   'about.p2': 'Works offline: everything is cached after the first visit.',
-  'about.p3': 'No account, no telemetry, no cookies.',
+  'about.p3': 'No account, no telemetry, no cookies. Recently used PDFs stay in this browser only (can be turned off).',
   'about.licenses': 'Uses pdf.js (Apache-2.0), pdf-lib (MIT) and Lucide icons (ISC).',
   'about.shortcuts': 'Shortcuts: Ctrl+O open · Ctrl+S save · Ctrl+F find · Ctrl+K commands · Ctrl+Z undo · Ctrl +/− zoom',
   'update.ready': 'A new version is ready – reload the page to update.',
@@ -474,6 +484,16 @@ const en = {
   'te.fallback': '{n} lines needed characters the embedded font does not have – they were set in a similar standard font.',
   'te.discarded': '{n} unapplied text changes were discarded.',
   'te.cannotEncode': 'The characters {chars} cannot be shown in “{text}” (neither in the embedded font nor in the standard fonts).',
+  // Recently used
+  'recent.title': 'Recently used',
+  'recent.clear': 'Clear list',
+  'recent.remove': 'Remove “{name}” from the list',
+  'recent.note': 'These files are kept only in this browser on your device. Turn off in the menu.',
+  'recent.gone': 'The file is no longer stored.',
+  'recent.on': 'Remember recently used files',
+  'recent.off': 'Stop remembering recent files',
+  'recent.turnedOn': 'Recently used files are remembered.',
+  'recent.turnedOff': 'List turned off and cleared.',
 };
 
 const CATALOGS = { de, en };
