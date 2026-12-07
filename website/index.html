@@ -109,7 +109,7 @@
     <section class="hero">
       <div>
         <h1>Just Another <mark>PDF Tool.</mark></h1>
-        <p class="lead">Ansehen, kombinieren, organisieren, ausfüllen, unterschreiben, schwärzen – alles lokal im Browser, auch offline. Keine Uploads, kein Konto, keine Telemetrie.</p>
+        <p class="lead">Ansehen, Text direkt bearbeiten, kombinieren, organisieren, ausfüllen, unterschreiben, schwärzen, schützen – alles lokal im Browser, auch offline. Keine Uploads, kein Konto, keine Telemetrie.</p>
         <div class="cta">
           <a class="btn btn-primary btn-lg" href="app/">Web-App starten</a>
           <a class="btn btn-secondary btn-lg" href="https://github.com/UniqueDroid/JAPT">Auf GitHub ansehen</a>
@@ -134,13 +134,17 @@
       <h2 id="fTitle">Was JAPT kann</h2>
       <div class="features">
         <div><h3>Lesen</h3><p>Fortlaufende Ansicht, Zoom, Volltextsuche mit Trefferliste, Lesezeichen, Anhänge, Drucken.</p></div>
+        <div><h3>Text bearbeiten</h3><p>Vorhandenen Text direkt im PDF ändern – Schrift, Größe und Farbe bleiben erhalten.</p></div>
+        <div><h3>Rechtsklick-Menü</h3><p>Text markieren, unterstreichen, durchstreichen, löschen; Bilder ersetzen oder speichern; Seiten drehen und einfügen.</p></div>
         <div><h3>Ausfüllen &amp; Unterschreiben</h3><p>Formularfelder ausfüllen; Text, Datum, Häkchen und Unterschrift platzieren.</p></div>
         <div><h3>Schwärzen</h3><p>Bereiche oder Begriffe schwärzen – der Inhalt ist danach wirklich entfernt.</p></div>
+        <div><h3>Schützen &amp; Entsperren</h3><p>PDF mit Passwort verschlüsseln (AES-256), Rechte wie Drucken oder Kopieren einschränken, Schutz wieder entfernen.</p></div>
         <div><h3>Kombinieren &amp; Organisieren</h3><p>PDFs zusammenführen, Seiten ziehen, drehen, löschen, duplizieren, einfügen.</p></div>
         <div><h3>Teilen</h3><p>Seiten extrahieren, nach Bereichen, alle N Seiten oder jede Seite einzeln als ZIP.</p></div>
         <div><h3>Wasserzeichen &amp; Seitenzahlen</h3><p>Text-Wasserzeichen und Seitenzahlen in sechs Positionen, eigene Muster.</p></div>
         <div><h3>Komprimieren &amp; Konvertieren</h3><p>PDF verkleinern, Bilder in PDF, PDF in Bilder, Text exportieren.</p></div>
-        <div><h3>Offline &amp; privat</h3><p>Statische Web-App mit Service Worker, als App installierbar. Nichts verlässt deinen Rechner.</p></div>
+        <div><h3>Zuletzt verwendet</h3><p>Die letzten PDFs mit Vorschau auf der Startseite – gespeichert nur in deinem Browser, abschaltbar.</p></div>
+        <div><h3>Offline, privat &amp; aktuell</h3><p>Als App installierbar und offline nutzbar. Neue Versionen meldet JAPT selbst – Update per Klick. Nichts verlässt deinen Rechner.</p></div>
       </div>
     </section>
 
@@ -148,8 +152,10 @@
       <h2 id="shTitle">So sieht JAPT aus</h2>
       <div class="shots">
         <figure class="wide"><img src="screenshots/screenshot-viewer.png" alt="JAPT mit geöffnetem PDF: Werkzeugliste links, Seitenansicht in der Mitte, Seitenvorschauen rechts" loading="lazy"><figcaption>Lesen und Bearbeiten in einem Fenster</figcaption></figure>
-        <figure><img src="screenshots/screenshot-home.png" alt="JAPT-Startbildschirm mit allen Werkzeugen" loading="lazy"><figcaption>Alle Werkzeuge auf einen Blick</figcaption></figure>
+        <figure><img src="screenshots/screenshot-home.png" alt="JAPT-Startseite mit zuletzt verwendeten PDFs und allen Werkzeugen" loading="lazy"><figcaption>Startseite mit zuletzt verwendeten PDFs</figcaption></figure>
         <figure><img src="screenshots/screenshot-organize.png" alt="Seiten organisieren: Raster mit Seitenvorschauen" loading="lazy"><figcaption>Seiten organisieren</figcaption></figure>
+        <figure><img src="screenshots/screenshot-edit-text.png" alt="Text bearbeiten: eine Zeile im PDF wird direkt geändert" loading="lazy"><figcaption>Text direkt im PDF bearbeiten</figcaption></figure>
+        <figure><img src="screenshots/screenshot-context-menu.png" alt="Rechtsklick-Menü auf markiertem Text mit Markieren, Unterstreichen, Durchstreichen, Löschen" loading="lazy"><figcaption>Rechtsklick auf Text, Bilder und Seiten</figcaption></figure>
       </div>
     </section>
 
@@ -157,7 +163,7 @@
       <h2 id="sTitle">So funktioniert’s</h2>
       <ol class="steps">
         <li><span class="n">01</span><strong>Öffnen</strong><p>PDF in das Fenster ziehen oder mit Strg+O öffnen.</p></li>
-        <li><span class="n">02</span><strong>Bearbeiten</strong><p>Werkzeug wählen – jede Änderung lässt sich mit Strg+Z rückgängig machen.</p></li>
+        <li><span class="n">02</span><strong>Bearbeiten</strong><p>Werkzeug wählen oder rechts klicken – jede Änderung lässt sich mit Strg+Z rückgängig machen.</p></li>
         <li><span class="n">03</span><strong>Speichern</strong><p>Mit Strg+S herunterladen. Fertig.</p></li>
       </ol>
     </section>
