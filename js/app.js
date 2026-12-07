@@ -8,6 +8,7 @@ import { renderPageCanvas, pdfjs, deniedPermissions } from './engine.js';
 import { VERSION } from './version.js';
 import { listRecent, rememberRecent, getRecentBytes, removeRecent, clearRecent, recentEnabled, setRecentEnabled } from './recent.js';
 import { installContextMenu } from './context-menu.js';
+import { Updater, askVersion } from './updates.js';
 
 const MODES = [
   { id: 'all', label: 'mode.all' },
@@ -103,8 +104,11 @@ class App {
     const installBtn = this.isInstalled() ? null : iconButton('download', t('install'), () => this.install(), { className: 'install-btn' });
     const langBtn = el('button.lang-btn', { type: 'button', title: t('language'), 'aria-label': t('language'), onclick: () => this.cycleLang() }, icon('languages', 16), el('span', {}, getLang().toUpperCase()));
     const help = iconButton('info', t('about'), () => this.showAbout());
+    const updateBtn = this.updater?.available
+      ? el('button.update-btn', { type: 'button', title: t('update.title'), onclick: () => this.showUpdate() }, icon('refresh-cw', 15), el('span', {}, t('update.button')))
+      : null;
     // Node.append() would print "null" for a missing button, so drop empty slots first
-    bar.append(...[brand, home, tabs, el('div.spacer'), offline, langBtn, help, installBtn, themeBtn].filter(Boolean));
+    bar.append(...[brand, home, tabs, el('div.spacer'), updateBtn, offline, langBtn, help, installBtn, themeBtn].filter(Boolean));
   }
 
   renderModebar() {
@@ -618,29 +622,97 @@ class App {
     toast(t('undone', { label }));
   }
 
+  /* ---------------- Updates ---------------- */
+
+  updateAvailable() {
+    this.renderTabbar();
+    if (!this.updateToastShown) {
+      this.updateToastShown = true;
+      toast(t('update.ready', { version: this.updater.newVersion?.app || '' }), 'info', 8000);
+    }
+  }
+
+  async checkForUpdate(button) {
+    if (!this.updater?.reg) { toast(t('update.offline'), 'error'); return; }
+    if (this.updater.available) { document.querySelector('dialog.modal[open]')?.close(); this.showUpdate(); return; }
+    if (button) button.disabled = true;
+    const result = await this.updater.check();
+    if (button) button.disabled = false;
+    if (result === 'available') { document.querySelector('dialog.modal[open]')?.close(); this.showUpdate(); }
+    else toast(result === 'latest' ? t('update.latest') : t('update.offline'), result === 'latest' ? 'success' : 'error');
+  }
+
+  async showUpdate() {
+    const up = this.updater;
+    if (!up?.available) return;
+    up.current ||= await askVersion(navigator.serviceWorker.controller);
+    const open = this.docs.length;
+    const keep = open && recentEnabled();
+    const ok = await modal({
+      title: t('update.title'),
+      body: el('div.stack', {},
+        el('p', {}, t('update.text')),
+        el('dl.update-versions', {},
+          el('dt', {}, t('update.installed')), el('dd', {}, Updater.label(up.current) || VERSION),
+          el('dt', {}, t('update.new')), el('dd', {}, Updater.label(up.newVersion) || '–')),
+        open ? el('p.muted', {}, keep ? t('update.reopen') : t('update.closeDocs')) : null,
+        el('p.muted', {}, el('a', { href: 'https://github.com/UniqueDroid/JAPT/releases', target: '_blank', rel: 'noopener' }, t('update.notes')))),
+      actions: [{ label: t('update.later'), value: false }, { label: t('update.now'), primary: true, value: true }],
+    });
+    if (!ok) return;
+    if (keep) {
+      // Keep open files: store them now and reopen them after the reload
+      const ids = [];
+      for (const entry of this.docs) { const item = await this.rememberNow(entry); if (item) ids.push(item.id); }
+      try { sessionStorage.setItem('japt.reopen', JSON.stringify({ ids, active: this.docs.indexOf(this.active) })); } catch { /* ignore */ }
+    }
+    toast(t('update.applying'));
+    up.apply();
+  }
+
+  /** After an update: reopens the files that were open before. */
+  async reopenAfterUpdate() {
+    let data = null;
+    try { data = JSON.parse(sessionStorage.getItem('japt.reopen') || 'null'); sessionStorage.removeItem('japt.reopen'); } catch { return; }
+    if (!data?.ids?.length) return;
+    const items = await listRecent();
+    for (const id of data.ids) {
+      const item = items.find((r) => r.id === id);
+      if (item) await this.openRecent(item);
+    }
+    const target = this.docs[data.active];
+    if (target) this.activate(target);
+    toast(t('update.done', { version: this.updater?.current?.app || VERSION }), 'success');
+  }
+
   /* ---------------- Recently used ---------------- */
 
   /** Saves the document's current state in the recent list (debounced, in the background). */
   rememberSoon(entry, delay = 1500) {
     if (!recentEnabled()) return;
     clearTimeout(entry.rememberTimer);
-    entry.rememberTimer = setTimeout(async () => {
-      if (!this.docs.includes(entry)) return;
-      try {
-        const bytes = await entry.doc.bytesForSave();
-        let thumb = entry.recentThumb;
-        if (!thumb || entry.thumbFor !== entry.doc.bytes) {
-          const page = await entry.doc.pdf.getPage(1);
-          const vp = page.getViewport({ scale: 1 });
-          const { canvas } = await renderPageCanvas(page, 96 / Math.max(vp.width, vp.height));
-          thumb = canvas.toDataURL('image/jpeg', 0.7);
-          entry.recentThumb = thumb;
-          entry.thumbFor = entry.doc.bytes;
-        }
-        await rememberRecent(bytes, { name: entry.doc.name, pages: entry.doc.numPages, thumb });
-        if (this.view === 'home') this.fillRecent();
-      } catch (e) { console.warn('recent', e); }
-    }, delay);
+    entry.rememberTimer = setTimeout(() => this.rememberNow(entry), delay);
+  }
+
+  /** Saves the document's current state in the recent list right away. Resolves to the list entry. */
+  async rememberNow(entry) {
+    clearTimeout(entry.rememberTimer);
+    if (!recentEnabled() || !this.docs.includes(entry)) return null;
+    try {
+      const bytes = await entry.doc.bytesForSave();
+      let thumb = entry.recentThumb;
+      if (!thumb || entry.thumbFor !== entry.doc.bytes) {
+        const page = await entry.doc.pdf.getPage(1);
+        const vp = page.getViewport({ scale: 1 });
+        const { canvas } = await renderPageCanvas(page, 96 / Math.max(vp.width, vp.height));
+        thumb = canvas.toDataURL('image/jpeg', 0.7);
+        entry.recentThumb = thumb;
+        entry.thumbFor = entry.doc.bytes;
+      }
+      const item = await rememberRecent(bytes, { name: entry.doc.name, pages: entry.doc.numPages, thumb });
+      if (this.view === 'home') this.fillRecent();
+      return item;
+    } catch (e) { console.warn('recent', e); return null; }
   }
 
   /** Fills the "Recently used" section on the home screen. */
@@ -783,6 +855,7 @@ class App {
       { id: 'lang', label: t('language'), icon: 'languages', run: () => this.cycleLang() },
       { id: 'install', label: t('install'), icon: 'download', when: !this.isInstalled(), run: () => this.install() },
       { id: 'recent', label: recentEnabled() ? t('recent.off') : t('recent.on'), icon: 'file-stack', run: async () => { await setRecentEnabled(!recentEnabled()); toast(recentEnabled() ? t('recent.turnedOn') : t('recent.turnedOff')); if (this.view === 'home') this.fillRecent(); } },
+      { id: 'update', label: this.updater?.available ? t('update.button') : t('update.check'), icon: 'refresh-cw', run: () => this.checkForUpdate() },
       { id: 'about', label: t('about'), icon: 'info', run: () => this.showAbout() },
     ].filter((c) => c.when !== false);
   }
@@ -900,7 +973,8 @@ class App {
       title: t('about'),
       body: el('div.stack.about', {},
         el('div.about-head', {}, el('img', { src: 'icons/brand/japt-mark.svg', width: 56, height: 56, alt: '' }),
-          el('div', {}, el('strong', {}, 'JAPT – Just Another PDF Tool'), el('small', {}, `Version ${VERSION}`))),
+          el('div', {}, el('strong', {}, 'JAPT – Just Another PDF Tool'), el('small', {}, `Version ${Updater.label(this.updater?.current) || VERSION}`))),
+        this.updater?.reg ? el('div.row', {}, el('button.btn', { type: 'button', onclick: (e) => this.checkForUpdate(e.currentTarget) }, icon('refresh-cw', 16), this.updater.available ? t('update.button') : t('update.check'))) : null,
         el('p', {}, t('about.text')),
         el('ul.bullets', {}, el('li', {}, t('about.p1')), el('li', {}, t('about.p2')), el('li', {}, t('about.p3'))),
         el('p.muted', {}, t('about.licenses')),
@@ -1000,13 +1074,5 @@ class App {
 const app = new App(document.getElementById('app'));
 window.japt = app;
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').then((reg) => {
-    reg.addEventListener('updatefound', () => {
-      const nw = reg.installing;
-      nw?.addEventListener('statechange', () => {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) toast(t('update.ready'), 'info', 8000);
-      });
-    });
-  }).catch((e) => console.warn('Service Worker', e));
-}
+app.updater = new Updater(() => app.updateAvailable());
+app.updater.start().then(() => app.reopenAfterUpdate());
