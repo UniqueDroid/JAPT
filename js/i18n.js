@@ -19,7 +19,6 @@ const de = {
   'about.p3': 'Kein Konto, keine Telemetrie, keine Cookies. Zuletzt verwendete PDFs bleiben nur in diesem Browser (abschaltbar).',
   'about.licenses': 'Verwendet pdf.js (Apache-2.0), pdf-lib (MIT) und Lucide-Icons (ISC).',
   'about.shortcuts': 'Tastenkürzel: Strg+O öffnen · Strg+S speichern · Strg+F suchen · Strg+K Befehle · Strg+Z rückgängig · Strg +/− zoomen',
-  'update.ready': 'Eine neue Version ist bereit – zum Aktualisieren die Seite neu laden.',
   'install.chromium': 'Klicke in der Adressleiste auf das Installieren-Symbol oder öffne das Browser-Menü (⋮) und wähle „App installieren“ bzw. „Als App installieren“.',
   'install.ios': 'Tippe in Safari unten auf „Teilen“ (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“.',
   'install.safari': 'Wähle in Safari im Menü „Ablage“ den Eintrag „Zum Dock hinzufügen …“ (ab macOS Sonoma).',
@@ -290,6 +289,23 @@ const de = {
   'cm.insertBlank': 'Leere Seite danach einfügen',
   'cm.deletePage': 'Seite löschen',
   'cm.savePage': 'Seite als Bild speichern',
+  // Updates
+  'update.ready': 'Eine neue Version von JAPT ist da. Oben rechts auf „Update“ klicken.',
+  'update.button': 'Update',
+  'update.title': 'Neue Version verfügbar',
+  'update.text': 'Die neue Version ist schon heruntergeladen. Beim Aktualisieren lädt JAPT kurz neu.',
+  'update.installed': 'Installiert',
+  'update.new': 'Neu',
+  'update.reopen': 'Offene PDFs werden mit ihrem aktuellen Stand gemerkt und danach wieder geöffnet. Der Rückgängig-Verlauf geht dabei verloren.',
+  'update.closeDocs': 'Offene PDFs werden dabei geschlossen. Bitte vorher speichern.',
+  'update.notes': 'Was ist neu? (Releases auf GitHub)',
+  'update.later': 'Später',
+  'update.now': 'Jetzt aktualisieren',
+  'update.applying': 'JAPT wird aktualisiert …',
+  'update.done': 'JAPT ist jetzt auf Version {version}.',
+  'update.check': 'Nach Updates suchen',
+  'update.latest': 'Du hast die neueste Version.',
+  'update.offline': 'Keine Verbindung – Updates können gerade nicht geprüft werden.',
 };
 
 const en = {
@@ -311,7 +327,6 @@ const en = {
   'about.p3': 'No account, no telemetry, no cookies. Recently used PDFs stay in this browser only (can be turned off).',
   'about.licenses': 'Uses pdf.js (Apache-2.0), pdf-lib (MIT) and Lucide icons (ISC).',
   'about.shortcuts': 'Shortcuts: Ctrl+O open · Ctrl+S save · Ctrl+F find · Ctrl+K commands · Ctrl+Z undo · Ctrl +/− zoom',
-  'update.ready': 'A new version is ready – reload the page to update.',
   'install.chromium': 'Click the install icon in the address bar, or open the browser menu (⋮) and choose “Install app” / “Install JAPT”.',
   'install.ios': 'In Safari, tap “Share” (square with an arrow) and then “Add to Home Screen”.',
   'install.safari': 'In Safari, choose “File” → “Add to Dock …” (macOS Sonoma or later).',
@@ -542,6 +557,23 @@ const en = {
   'cm.insertBlank': 'Insert blank page after',
   'cm.deletePage': 'Delete page',
   'cm.savePage': 'Save page as image',
+  // Updates
+  'update.ready': 'A new version of JAPT is available. Click “Update” at the top right.',
+  'update.button': 'Update',
+  'update.title': 'New version available',
+  'update.text': 'The new version has already been downloaded. Updating reloads JAPT briefly.',
+  'update.installed': 'Installed',
+  'update.new': 'New',
+  'update.reopen': 'Open PDFs are remembered in their current state and reopened afterwards. Undo history is lost.',
+  'update.closeDocs': 'Open PDFs will be closed. Please save them first.',
+  'update.notes': 'What’s new? (Releases on GitHub)',
+  'update.later': 'Later',
+  'update.now': 'Update now',
+  'update.applying': 'Updating JAPT …',
+  'update.done': 'JAPT is now on version {version}.',
+  'update.check': 'Check for updates',
+  'update.latest': 'You have the latest version.',
+  'update.offline': 'No connection – updates can’t be checked right now.',
 };
 
 const CATALOGS = { de, en };

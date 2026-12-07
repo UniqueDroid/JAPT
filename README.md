@@ -15,6 +15,7 @@ all locally in your browser, also offline. No uploads, no account, no telemetry.
 
 - **Your files stay with you.** No server ever processes your PDFs. JAPT is a static website: HTML, CSS and JavaScript. Its Content Security Policy only allows connections to its own origin.
 - **Works offline.** A service worker caches all app files on the first visit. After that JAPT runs without a network and can be installed as an app (PWA, including "Open with …" for PDFs).
+- **Updates itself.** New versions are downloaded in the background (checked on start, hourly and when the window comes back into focus). An **Update** button then appears in the top bar; JAPT never switches versions while you work. Open PDFs are reopened after the update. "Check for updates" is in the menu and in About.
 - **Looks like PDFCraft.** Tab bar, mode bar (All tools · Read · Edit · Convert · Sign), tool list on the left, thumbnail panel on the right, a narrow rail with page and zoom controls. Light and dark.
 - **No build step.** Plain ES modules; the libraries ship ready to use in `vendor/`. Copy the folder to any web server and you are done.
 

@@ -117,6 +117,13 @@ kbd { font: 11px/1 var(--font); color: var(--text-muted); border: 1px solid var(
 .tab-open:hover { background: var(--bg-hover); }
 .tab-home.active { background: var(--bg-surface); }
 .offline-badge { display: inline-flex; align-items: center; gap: 6px; color: var(--success); font-size: 12.5px; padding: 4px 8px; border-radius: 999px; }
+.update-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; margin-right: 6px; border: 0; border-radius: 15px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; animation: update-pulse 2s ease-in-out 3; }
+.update-btn:hover { filter: brightness(1.08); }
+@keyframes update-pulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .update-btn { animation: none; } }
+.update-versions { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; }
+.update-versions dt { color: var(--text-muted); }
+.update-versions dd { margin: 0; font-weight: 500; }
 .lang-btn { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: none; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--text-muted); }
 .lang-btn:hover { background: var(--bg-hover); color: var(--text); }
 
