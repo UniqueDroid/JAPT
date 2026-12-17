@@ -33,6 +33,7 @@ all locally in your browser, also offline. No uploads, no account, no telemetry.
 | Edit | Combine files | Merge several PDFs, reorder by dragging, choose pages per file |
 | | Organize pages | Grid of all pages: drag, rotate, delete, duplicate, insert blank pages or other PDFs, reverse the order |
 | | Split a PDF | Extract pages, split by ranges, every N pages or every page separately (ZIP) |
+| | Smart split | Drag a frame around a number printed on every page (case, invoice, order number); each page is read at that spot and the files are named after it. Pages with the same number go into one file, pages without one join the previous file; names can be checked and edited before splitting, the frame is remembered |
 | | Rotate / delete pages | Lossless, by page ranges |
 | | Watermark | Text, font, colour, opacity, angle, position |
 | | Page numbers | Six positions, formats such as "Page 1 of 9" or a custom pattern |
