@@ -18,7 +18,7 @@ const de = {
   'about.p2': 'Offline nutzbar: Nach dem ersten Aufruf ist alles zwischengespeichert.',
   'about.p3': 'Kein Konto, keine Telemetrie, keine Cookies. Zuletzt verwendete PDFs bleiben nur in diesem Browser (abschaltbar).',
   'about.licenses': 'Verwendet pdf.js (Apache-2.0), pdf-lib (MIT) und Lucide-Icons (ISC).',
-  'about.shortcuts': 'Tastenkürzel: Strg+O öffnen · Strg+S speichern · Strg+F suchen · Strg+K Befehle · Strg+Z rückgängig · Strg +/− zoomen',
+  'about.shortcuts': 'Tastenkürzel: Strg+O öffnen · Strg+S speichern · Strg+F suchen · Strg+K Befehle · Strg+Z rückgängig · Strg+Y wiederherstellen · Strg +/− zoomen',
   'install.chromium': 'Klicke in der Adressleiste auf das Installieren-Symbol oder öffne das Browser-Menü (⋮) und wähle „App installieren“ bzw. „Als App installieren“.',
   'install.ios': 'Tippe in Safari unten auf „Teilen“ (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“.',
   'install.safari': 'Wähle in Safari im Menü „Ablage“ den Eintrag „Zum Dock hinzufügen …“ (ab macOS Sonoma).',
@@ -51,6 +51,7 @@ const de = {
   // Documents
   saved: '„{name}" gespeichert.', applied: '{label}: übernommen. Mit Strg+Z rückgängig machen.', undone: 'Rückgängig: {label}',
   'undo.nothing': 'Nichts zum Rückgängigmachen.',
+  redo: 'Wiederherstellen', redone: 'Wiederhergestellt: {label}', 'redo.nothing': 'Nichts zum Wiederherstellen.', history: 'Rückgängig und Wiederherstellen',
   'close.unsavedTitle': 'Änderungen speichern?', 'close.unsavedText': '„{name}" hat ungespeicherte Änderungen.', 'close.discard': 'Verwerfen',
   'pw.title': 'Passwortgeschütztes PDF', 'pw.text': '„{name}" ist geschützt. Bitte gib das Passwort ein.', 'pw.wrong': 'Das Passwort ist falsch.',
 
@@ -347,7 +348,7 @@ const en = {
   'about.p2': 'Works offline: everything is cached after the first visit.',
   'about.p3': 'No account, no telemetry, no cookies. Recently used PDFs stay in this browser only (can be turned off).',
   'about.licenses': 'Uses pdf.js (Apache-2.0), pdf-lib (MIT) and Lucide icons (ISC).',
-  'about.shortcuts': 'Shortcuts: Ctrl+O open · Ctrl+S save · Ctrl+F find · Ctrl+K commands · Ctrl+Z undo · Ctrl +/− zoom',
+  'about.shortcuts': 'Shortcuts: Ctrl+O open · Ctrl+S save · Ctrl+F find · Ctrl+K commands · Ctrl+Z undo · Ctrl+Y redo · Ctrl +/− zoom',
   'install.chromium': 'Click the install icon in the address bar, or open the browser menu (⋮) and choose “Install app” / “Install JAPT”.',
   'install.ios': 'In Safari, tap “Share” (square with an arrow) and then “Add to Home Screen”.',
   'install.safari': 'In Safari, choose “File” → “Add to Dock …” (macOS Sonoma or later).',
@@ -372,6 +373,7 @@ const en = {
   'forms.banner': 'This document contains {n} interactive form fields.', 'forms.highlight': 'Highlight fields', 'forms.unhighlight': 'Stop highlighting',
   saved: 'Saved “{name}”.', applied: '{label}: applied. Press Ctrl+Z to undo.', undone: 'Undone: {label}',
   'undo.nothing': 'Nothing to undo.',
+  redo: 'Redo', redone: 'Redone: {label}', 'redo.nothing': 'Nothing to redo.', history: 'Undo and redo',
   'close.unsavedTitle': 'Save changes?', 'close.unsavedText': '“{name}” has unsaved changes.', 'close.discard': 'Discard',
   'pw.title': 'Password-protected PDF', 'pw.text': '“{name}” is protected. Please enter the password.', 'pw.wrong': 'The password is incorrect.',
   'busy.opening': 'Opening “{name}” …', 'busy.working': 'Working …', 'busy.combining': 'Combining files …',

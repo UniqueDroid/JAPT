@@ -68,6 +68,7 @@ export class PdfDocument {
     await this.commitForms();
     this.history.push({ bytes: this.bytes, label });
     if (this.history.length > MAX_HISTORY) this.history.shift();
+    this.future = []; // a new change ends the redo chain
     this.bytes = bytes;
     this.dirty = true;
     await this.load();
@@ -75,15 +76,32 @@ export class PdfDocument {
   }
 
   get canUndo() { return this.history.length > 0; }
+  get canRedo() { return (this.future?.length || 0) > 0; }
+  /** Label of the step undo / redo would affect. */
+  get undoLabel() { return this.history.at(-1)?.label || ''; }
+  get redoLabel() { return this.future?.at(-1)?.label || ''; }
 
   async undo() {
+    await this.commitForms();
     const prev = this.history.pop();
     if (!prev) return null;
+    (this.future ||= []).push({ bytes: this.bytes, label: prev.label });
     this.bytes = prev.bytes;
     this.dirty = this.history.length > 0;
     await this.load();
     this.emit('replaced', { label: prev.label, undo: true });
     return prev.label;
+  }
+
+  async redo() {
+    const next = this.future?.pop();
+    if (!next) return null;
+    this.history.push({ bytes: this.bytes, label: next.label });
+    this.bytes = next.bytes;
+    this.dirty = true;
+    await this.load();
+    this.emit('replaced', { label: next.label, redo: true });
+    return next.label;
   }
 
   /** Number of form values the user has entered in the viewer. */
