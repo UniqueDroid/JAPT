@@ -70,6 +70,7 @@ class App {
   }
 
   renderTabbar() {
+    this.updateHistoryButtons();
     const bar = clear(this.tabbar);
     // Brand logo (docs/brand, copied to icons/brand) – light and dark variant, mark only on narrow screens
     const brand = el('span.brand', { title: 'JAPT – Just Another PDF Tool' },
@@ -129,11 +130,15 @@ class App {
     this.cmdList = el('ul.cmd-list', { id: 'cmd-list', role: 'listbox', hidden: true });
     const cmd = el('div.cmd', {}, icon('search', 16), this.cmdInput, el('kbd', {}, navigator.platform.includes('Mac') ? '⌘K' : 'Strg K'), this.cmdList);
     this.bindCommandSearch();
+    this.undoBtn = iconButton('undo-2', t('undo'), () => this.undo());
+    this.redoBtn = iconButton('redo-2', t('redo'), () => this.redo());
+    const history = el('div.mode-actions.history', { role: 'group', 'aria-label': t('history') }, this.undoBtn, this.redoBtn);
+    this.updateHistoryButtons();
     const actions = el('div.mode-actions', {},
       iconButton('info', t('panel.info'), () => this.openRightPanel('info'), { attrs: { disabled: !docView } }),
       iconButton('save', t('save'), () => this.saveActive(), { attrs: { disabled: !docView } }),
       iconButton('printer', t('print'), () => this.printActive(), { attrs: { disabled: !docView } }));
-    bar.append(menuBtn, modes, el('div.spacer'), cmd, actions);
+    bar.append(menuBtn, modes, el('div.spacer'), history, cmd, actions);
   }
 
   renderMain() {
@@ -622,6 +627,29 @@ class App {
     toast(t('undone', { label }));
   }
 
+  async redo() {
+    const entry = this.active;
+    if (!entry?.doc.canRedo) { toast(t('redo.nothing')); return; }
+    const label = await entry.doc.redo();
+    this.renderTabbar();
+    toast(t('redone', { label }));
+  }
+
+  /** Enables the undo / redo buttons and names the step in their tooltip. */
+  updateHistoryButtons() {
+    if (!this.undoBtn) return;
+    const doc = this.view === 'doc' ? this.active?.doc : null;
+    const set = (btn, can, label, base, key) => {
+      btn.disabled = !can;
+      const tip = can && label ? `${base}: ${label} (${key})` : `${base} (${key})`;
+      btn.title = tip;
+      btn.setAttribute('aria-label', tip);
+    };
+    const mac = navigator.platform.includes('Mac');
+    set(this.undoBtn, !!doc?.canUndo, doc?.undoLabel, t('undo'), mac ? '⌘Z' : 'Strg+Z');
+    set(this.redoBtn, !!doc?.canRedo, doc?.redoLabel, t('redo'), mac ? '⇧⌘Z' : 'Strg+Y');
+  }
+
   /* ---------------- Updates ---------------- */
 
   updateAvailable() {
@@ -848,7 +876,8 @@ class App {
       { id: 'save', label: t('save'), icon: 'save', key: 'Strg S', when: docOpen, run: () => this.saveActive() },
       { id: 'saveAs', label: t('saveAs'), icon: 'download', key: 'Strg ⇧ S', when: docOpen, run: () => this.saveActive(true) },
       { id: 'print', label: t('print'), icon: 'printer', key: 'Strg P', when: docOpen, run: () => this.printActive() },
-      { id: 'undo', label: t('undo'), icon: 'rotate-ccw', key: 'Strg Z', when: docOpen && this.active.doc.canUndo, run: () => this.undo() },
+      { id: 'undo', label: t('undo'), icon: 'undo-2', key: 'Strg Z', when: docOpen && this.active.doc.canUndo, run: () => this.undo() },
+      { id: 'redo', label: t('redo'), icon: 'redo-2', key: 'Strg Y', when: docOpen && this.active.doc.canRedo, run: () => this.redo() },
       { id: 'find', label: t('search'), icon: 'search', key: 'Strg F', when: docOpen, run: () => this.toggleSearch(this.active, true) },
       { id: 'close', label: t('closeDocShort'), icon: 'x', when: docOpen, run: () => this.closeDoc(this.active) },
       { id: 'theme', label: t('theme.toggle'), icon: this.isDark() ? 'sun' : 'moon', run: () => this.toggleTheme() },
@@ -1047,7 +1076,8 @@ class App {
       if (mod && e.key.toLowerCase() === 's' && docOpen) { e.preventDefault(); this.saveActive(e.shiftKey); return; }
       if (mod && e.key.toLowerCase() === 'p' && docOpen) { e.preventDefault(); this.printActive(); return; }
       if (mod && e.key.toLowerCase() === 'f' && docOpen) { e.preventDefault(); this.toggleSearch(this.active, true); return; }
-      if (mod && e.key.toLowerCase() === 'z' && docOpen && !inField) { e.preventDefault(); this.undo(); return; }
+      if (mod && !e.shiftKey && e.key.toLowerCase() === 'z' && docOpen && !inField) { e.preventDefault(); this.undo(); return; }
+      if (mod && ((e.shiftKey && e.key.toLowerCase() === 'z') || e.key.toLowerCase() === 'y') && docOpen && !inField) { e.preventDefault(); this.redo(); return; }
       if (e.key === 'Escape' && this.tool && !inField) { this.closeTool(); return; }
       if (!docOpen || inField) return;
       const v = this.active.viewer;

@@ -43,7 +43,7 @@ all locally in your browser, also offline. No uploads, no account, no telemetry.
 | | PDF to images | PNG or JPEG, 72–300 dpi |
 | | Export text | Embedded text as `.txt` with a preview |
 
-Every edit is first applied in memory only. **Ctrl+Z** undoes it, **Ctrl+S** downloads the result.
+Every edit is first applied in memory only. **Ctrl+Z** (or the ↶ button left of the search box) undoes it, **Ctrl+Y** / **Ctrl+Shift+Z** (↷) redoes it, **Ctrl+S** downloads the result.
 
 The interface is available in English and German and follows the browser language (switch with the language button).
 
@@ -74,6 +74,7 @@ Restrictions (no printing, no copying, …) are an instruction to PDF programs a
 | Ctrl+F | Find in document (Enter / ⇧+Enter: next / previous match) |
 | Ctrl+K | Find tools and commands |
 | Ctrl+Z | Undo the last edit |
+| Ctrl+Y / Ctrl+Shift+Z | Redo |
 | Ctrl + / Ctrl − / Ctrl 0 | Zoom / automatic zoom |
 | Page Up / Page Down, Home / End | Turn pages |
 | Esc | Close the tool |
@@ -133,7 +134,7 @@ index.html              entry point, CSP, manifest
 css/app.css             UI (colours as variables, light/dark)
 js/app.js               window, tabs, mode bar, side panels, commands, keyboard
 js/viewer.js            page view: lazy rendering, text and form layers, search
-js/document.js          an open document with its undo history
+js/document.js          an open document with its undo/redo history
 js/engine.js            bridge to pdf.js (display) and pdf-lib (editing)
 js/i18n.js              English and German strings
 js/util.js              DOM helpers, page ranges, ZIP, dialogs

@@ -181,6 +181,8 @@ kbd { font: 11px/1 var(--font); color: var(--text-muted); border: 1px solid var(
 .cmd-item.selected, .cmd-item:hover { background: var(--bg-hover); }
 .cmd-empty { padding: 10px; color: var(--text-muted); }
 .mode-actions { display: flex; gap: 2px; }
+.mode-actions.history { margin-right: 8px; }
+.mode-actions .icon-btn:disabled { opacity: .35; cursor: default; }
 
 /* ---------- Main area ---------- */
 .main { flex: 1; min-height: 0; display: flex; background: var(--bg-canvas); }
