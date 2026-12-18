@@ -2,6 +2,7 @@
 import combine from './combine.js';
 import organize from './organize.js';
 import split from './split.js';
+import smartSplit from './smart-split.js';
 import rotate from './rotate.js';
 import deletePages from './delete-pages.js';
 import compress from './compress.js';
@@ -28,6 +29,7 @@ export const TOOLS = [
   { ...combine, hue: HUE.blue, modes: ['edit', 'convert'] },
   { ...organize, hue: HUE.green, modes: ['edit'] },
   { ...split, hue: HUE.orange, modes: ['edit', 'convert'] },
+  { ...smartSplit, hue: HUE.orange, modes: ['edit', 'convert'] },
   { ...compress, hue: HUE.red, modes: ['convert'] },
   { ...watermark, hue: HUE.pink, modes: ['edit'] },
   { ...pageNumbers, hue: HUE.teal, modes: ['edit'] },
